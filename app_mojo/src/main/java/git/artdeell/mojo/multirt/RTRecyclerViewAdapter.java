@@ -25,6 +25,7 @@ import java.util.List;
 
 public class RTRecyclerViewAdapter extends PackageAdapter<RTRecyclerViewAdapter.RTViewHolder> {
     private Activity mActivity;
+    private boolean mIsDownloading = false;
 
     public RTRecyclerViewAdapter(PackageSelector dialog) { super(dialog); }
 
@@ -124,21 +125,24 @@ public class RTRecyclerViewAdapter extends PackageAdapter<RTRecyclerViewAdapter.
             mSetDefaultButton.setVisibility(View.VISIBLE);
             mDeleteButton.setVisibility(View.GONE);
 
-            if (runtime.isDownloading) {
+            if (mIsDownloading || runtime.isDownloading) {
                 mSetDefaultButton.setEnabled(false);
                 mSetDefaultButton.setText(R.string.global_installing);
+                mSetDefaultButton.setAlpha(0.5f);
             } else {
                 mSetDefaultButton.setEnabled(true);
                 mSetDefaultButton.setText(R.string.global_download);
+                mSetDefaultButton.setAlpha(1.0f);
             }
         }
 
         @SuppressLint("NotifyDataSetChanged")
         private void downloadRuntime(NewJREUtil.ExternalRuntime runtime) {
-            if (mActivity == null) return;
+            if (mActivity == null || mIsDownloading) return;
 
             mSetDefaultButton.setEnabled(false);
             mSetDefaultButton.setText(R.string.global_installing);
+            mIsDownloading = true;
             runtime.isDownloading = true;
 
             sExecutorService.execute(() -> {
@@ -147,12 +151,14 @@ public class RTRecyclerViewAdapter extends PackageAdapter<RTRecyclerViewAdapter.
                     runtime.downloadRuntime(assetManager);
 
                     mSetDefaultButton.post(() -> {
+                        mIsDownloading = false;
                         runtime.isDownloading = false;
                         RTRecyclerViewAdapter.this.notifyDataSetChanged();
                     });
                 } catch (RuntimeSelectionException e) {
                     Tools.showError(mActivity, e);
                     mSetDefaultButton.post(() -> {
+                        mIsDownloading = false;
                         runtime.isDownloading = false;
                         RTRecyclerViewAdapter.this.notifyDataSetChanged();
                     });
