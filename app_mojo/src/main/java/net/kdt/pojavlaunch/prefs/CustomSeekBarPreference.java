@@ -1,4 +1,4 @@
-package git.artdeell.mojo.prefs;
+package net.kdt.pojavlaunch.prefs;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SeekBarPreference;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class CustomSeekBarPreference extends SeekBarPreference {
 

@@ -1,9 +1,9 @@
-package git.artdeell.mojo.prefs;
+package net.kdt.pojavlaunch.prefs;
 
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.P;
 
-import static git.artdeell.mojo.Architecture.is32BitsDevice;
+import static net.kdt.pojavlaunch.Architecture.is32BitsDevice;
 
 import android.app.Activity;
 import android.content.*;
@@ -12,16 +12,14 @@ import android.os.Build;
 import android.util.DisplayMetrics;
 import android.util.Log;
 
-import git.artdeell.mojo.*;
-
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.multirt.MultiRTUtils;
-import git.artdeell.mojo.utils.GpuUtils;
-import git.artdeell.mojo.utils.JREUtils;
+import net.kdt.pojavlaunch.*;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.utils.GpuUtils;
+import net.kdt.pojavlaunch.utils.JREUtils;
 
 import java.io.IOException;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class LauncherPreferences {
     public static final String PREF_KEY_CURRENT_INSTANCE = "currentInstance";

@@ -1,4 +1,4 @@
-package git.artdeell.mojo.prefs.screens;
+package net.kdt.pojavlaunch.prefs.screens;
 
 
 import android.Manifest;
@@ -12,9 +12,9 @@ import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
-import git.artdeell.mojo.LauncherActivity;
-import git.artdeell.mojo.R;
-import git.artdeell.mojo.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.LauncherActivity;
+import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 /**
  * Preference for the main screen, any sub-screen should inherit this class for consistent behavior,

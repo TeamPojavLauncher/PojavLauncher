@@ -1,14 +1,14 @@
-package git.artdeell.mojo.prefs;
+package net.kdt.pojavlaunch.prefs;
 
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_BUTTON_TRANSPARENCY;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_DISABLE_GESTURES;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_ENABLE_GYRO;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_GYRO_INVERT_X;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_GYRO_INVERT_Y;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_GYRO_SENSITIVITY;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_LONGPRESS_TRIGGER;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_MOUSESPEED;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_SCALE_FACTOR;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_BUTTON_TRANSPARENCY;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_DISABLE_GESTURES;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ENABLE_GYRO;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_GYRO_INVERT_X;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_GYRO_INVERT_Y;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_GYRO_SENSITIVITY;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_LONGPRESS_TRIGGER;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_MOUSESPEED;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_SCALE_FACTOR;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -20,9 +20,9 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import com.kdt.CustomSeekbar;
 
-import git.artdeell.mojo.R;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.utils.interfaces.SimpleSeekBarListener;
+import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.utils.interfaces.SimpleSeekBarListener;
 
 /**
  * Side dialog for quick settings that you can change in game

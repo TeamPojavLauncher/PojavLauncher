@@ -1,4 +1,4 @@
-package git.artdeell.mojo.prefs.screens;
+package net.kdt.pojavlaunch.prefs.screens;
 
 import android.Manifest;
 import android.app.Activity;
@@ -13,12 +13,12 @@ import androidx.preference.Preference;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
-import git.artdeell.mojo.LauncherActivity;
-import git.artdeell.mojo.MojoApplication;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.tasks.DataMigrator;
+import net.kdt.pojavlaunch.LauncherActivity;
+import net.kdt.pojavlaunch.PojavApplication;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.tasks.DataMigrator;
 
 import org.apache.commons.io.FileUtils;
 
@@ -81,7 +81,7 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
         Preference clearPreference = requirePreference("clearMetadataCache");
         clearPreference.setOnPreferenceClickListener(preference -> {
             if(!ProgressLayout.ensureNoOngoingTasks(getContext())) return true;
-            MojoApplication.sExecutorService.submit(() -> {
+            PojavApplication.sExecutorService.submit(() -> {
                 try {
                     FileUtils.deleteDirectory(new File(Tools.DIR_CACHE, "string_cache"));
                 } catch (IOException e) {

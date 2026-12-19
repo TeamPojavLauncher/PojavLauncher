@@ -1,12 +1,13 @@
-package git.artdeell.mojo.prefs.screens;
+package net.kdt.pojavlaunch.prefs.screens;
 
 import android.os.Bundle;
 
+import androidx.preference.SwitchPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
-import git.artdeell.mojo.utils.GpuUtils;
+import net.kdt.pojavlaunch.utils.GpuUtils;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class LauncherPreferenceExperimentalFragment extends LauncherPreferenceFragment {
 
