@@ -1,4 +1,4 @@
-package git.artdeell.mojo.prefs.screens;
+package net.kdt.pojavlaunch.prefs.screens;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
@@ -9,22 +9,25 @@ import android.os.Bundle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
-import git.artdeell.mojo.BuildConfig;
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.Architecture;
+import net.kdt.pojavlaunch.BuildConfig;
+import net.kdt.pojavlaunch.R;
 
-import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
-import git.artdeell.mojo.game.renderer.RendererCache;
-import git.artdeell.mojo.game.renderer.extra.GLESProvider;
-import git.artdeell.mojo.prefs.CustomSeekBarPreference;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.GpuUtils;
-import git.artdeell.mojo.vulkan.DriverInstaller;
-import git.artdeell.mojo.vulkan.DriverManager;
-import git.artdeell.mojo.vulkan.driver.BuiltinDriver;
-import git.artdeell.mojo.vulkan.driver.Driver;
-import git.artdeell.mojo.vulkan.ui.DriverConfigDialog;
+import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
+import net.kdt.pojavlaunch.game.renderer.RendererCache;
+import net.kdt.pojavlaunch.game.renderer.extra.GLESProvider;
+import net.kdt.pojavlaunch.prefs.CustomSeekBarPreference;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.game.renderer.GameRenderer;
+import net.kdt.pojavlaunch.utils.GpuUtils;
+import net.kdt.pojavlaunch.vulkan.DriverInstaller;
+import net.kdt.pojavlaunch.vulkan.DriverManager;
+import net.kdt.pojavlaunch.vulkan.driver.BuiltinDriver;
+import net.kdt.pojavlaunch.vulkan.driver.Driver;
+import net.kdt.pojavlaunch.vulkan.ui.DriverConfigDialog;
 
 /**
  * Fragment for any settings video related
@@ -64,8 +67,7 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
 
         // Show ANGLE switch only if AnglePlugin is available
         if(hasAngle == null) {
-            GLESProvider provider = GLESProvider.getGlesProvider(getContext(), true);
-            hasAngle = provider instanceof GLESProvider.ExternalAngleProvider || provider instanceof GLESProvider.SystemAngleProvider;
+            hasAngle = new GLESProvider.ExternalAngleProvider(requireContext()).supported();
         }
 
         SwitchPreferenceCompat angleSwitch = requirePreference("use_angle", SwitchPreferenceCompat.class);
@@ -77,7 +79,6 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         RendererCache list = RendererCache.getCompatibleRenderers(getContext());
         rendererListPreference.setEntries(list.rendererDisplayNames);
         rendererListPreference.setEntryValues(list.rendererIds.toArray(new String[0]));
-
 
         Preference drivers = requirePreference("manageDrivers");
         drivers.setOnPreferenceClickListener(pref -> {
@@ -112,6 +113,9 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
     private void computeVisibility(){
         requirePreference("force_vsync", SwitchPreferenceCompat.class)
                 .setVisible(LauncherPreferences.PREF_USE_ALTERNATE_SURFACE);
+       String currentRenderer = LauncherPreferences.DEFAULT_PREF.getString("renderer", "opengles2");
+       boolean isMobileGluesRenderer = "opengles_mobileglues".equals(currentRenderer);
+       requirePreference("renderer_settings", Preference.class).setVisible(isMobileGluesRenderer);
         updateDriversPref();
     }
 

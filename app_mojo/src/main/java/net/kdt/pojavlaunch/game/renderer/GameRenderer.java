@@ -1,30 +1,33 @@
-package git.artdeell.mojo.game.renderer;
+package net.kdt.pojavlaunch.game.renderer;
 
-import static git.artdeell.mojo.game.renderer.def.Renderers.FREEDRENO_RENDERER;
-import static git.artdeell.mojo.game.renderer.def.Renderers.GL4ES_RENDERER;
-import static git.artdeell.mojo.game.renderer.def.Renderers.LEGACYZINK_RENDERER;
-import static git.artdeell.mojo.game.renderer.def.Renderers.LTW_RENDERER;
-import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER;
-import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER_EXT;
-import static git.artdeell.mojo.game.renderer.def.Renderers.ZINK_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.FREEDRENO_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.GL4ES_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.LEGACYZINK_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.LTW_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.MESA_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.MESA_RENDERER_EXT;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.ZINK_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.NGGL4ES_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.MOBILEGLUES_RENDERER;
+import static net.kdt.pojavlaunch.game.renderer.def.Renderers.SFPEW_RENDERER;
 
 import android.content.Context;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
-import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
-import git.artdeell.mojo.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.Logger;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.game.renderer.impl.GLESRenderSpec;
+import net.kdt.pojavlaunch.game.renderer.impl.MesaRenderSpec;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
-import git.artdeell.mojo.vulkan.DriverManager;
-import git.artdeell.mojo.vulkan.driver.Driver;
+import net.kdt.pojavlaunch.vulkan.DriverManager;
+import net.kdt.pojavlaunch.vulkan.driver.Driver;
 import git.artdeell.mojoexec.MojoExec;
 
 /*
@@ -75,6 +78,9 @@ public class GameRenderer {
             case MESA_RENDERER: return new MesaRenderSpec();
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
+            case NGGL4ES_RENDERER: return new GLESRenderSpec.NGGL4ESRenderSpec();
+            case MOBILEGLUES_RENDERER: return new GLESRenderSpec.MgRenderSpec();
+            case SFPEW_RENDERER: return new GLESRenderSpec.SFPEWRenderSpec();
             default:
                 Log.e(TAG, "Unknown renderer " + renderer);
                 return null;

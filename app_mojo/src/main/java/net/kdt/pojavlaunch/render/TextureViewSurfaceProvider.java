@@ -1,7 +1,7 @@
-package git.artdeell.mojo.game.render;
+package net.kdt.pojavlaunch.render;
 
-import static git.artdeell.mojo.CallbackBridge.windowHeight;
-import static git.artdeell.mojo.CallbackBridge.windowWidth;
+import static net.kdt.pojavlaunch.CallbackBridge.windowHeight;
+import static net.kdt.pojavlaunch.CallbackBridge.windowWidth;
 
 import android.content.Context;
 import android.graphics.SurfaceTexture;
@@ -11,7 +11,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 
-import git.artdeell.mojo.Tools;
+import net.kdt.pojavlaunch.Tools;
 
 public class TextureViewSurfaceProvider implements SurfaceProvider {
     private TextureView mTextureView;

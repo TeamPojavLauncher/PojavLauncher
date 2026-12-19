@@ -1,4 +1,4 @@
-package git.artdeell.mojo.game.renderer.def;
+package net.kdt.pojavlaunch.game.renderer.def;
 
 public final class GLESConstants {
     // ANGLE library definitions

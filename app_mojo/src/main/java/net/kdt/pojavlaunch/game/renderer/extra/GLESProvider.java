@@ -1,17 +1,16 @@
-package git.artdeell.mojo.game.renderer.extra;
+package net.kdt.pojavlaunch.game.renderer.extra;
 
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.ANGLE_EGL;
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.ANGLE_GLES;
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.ENV_EGL;
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.ENV_GLES;
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.NATIVE_EGL;
-import static git.artdeell.mojo.game.renderer.def.GLESConstants.NATIVE_GLES;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.ANGLE_EGL;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.ANGLE_GLES;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.ENV_EGL;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.ENV_GLES;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.NATIVE_EGL;
+import static net.kdt.pojavlaunch.game.renderer.def.GLESConstants.NATIVE_GLES;
 
 import android.content.Context;
 
-import git.artdeell.mojo.Architecture;
-import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
-import git.artdeell.mojo.utils.plugins.LibraryPlugin;
+import net.kdt.pojavlaunch.Architecture;
+import net.kdt.pojavlaunch.game.renderer.impl.GLESRenderSpec;
 
 import java.io.File;
 import java.util.Map;
@@ -28,15 +27,9 @@ public interface GLESProvider {
      * @return OpenGL ES provider
      */
     static GLESProvider getGlesProvider(Context context, boolean preferAngle) {
-        if (!preferAngle) return new NativeGLESProvider();
         GLESProvider provider;
-        // External ANGLE takes priority over system ANGLE so we can override it easily
-        LibraryPlugin anglePlugin = LibraryPlugin.discoverPlugin(context, LibraryPlugin.ID_ANGLE_PLUGIN);
-        provider = new GLESProvider.ExternalAngleProvider(anglePlugin);
-        if (provider.supported()) {
-            return provider;
-        }
-        provider = new GLESProvider.SystemAngleProvider();
+        if (!preferAngle) return new NativeGLESProvider();
+        provider = new GLESProvider.ExternalAngleProvider(context);
         if (provider.supported()) {
             return provider;
         }
@@ -134,59 +127,34 @@ public interface GLESProvider {
     }
 
     /**
-     * System ANGLE provider. Android 15+ devices often have ANGLE libraries located in their system partition, so we can take advantage of them
-     */
-    class SystemAngleProvider implements GLESProvider {
-        private static final String BASE_PATH = Architecture.is64BitsDevice() ? "/system/lib64/" : "/system/lib";
-        public String type() {
-            return "System ANGLE";
-        }
-        public String eglPath() {
-            return egl().getAbsolutePath();
-        }
-        public String glesPath() {
-            return gles().getAbsolutePath();
-        }
-        public File egl() {
-            return new File(BASE_PATH, ANGLE_EGL);
-        }
-        public File gles() {
-            return new File(BASE_PATH, ANGLE_GLES);
-        }
-        public boolean supported() {
-            return egl().exists() && gles().exists();
-        }
-        public boolean requiresNamespace() {
-            return true;
-        }
-    }
-
-    /**
      * External ANGLE provider. Loads ANGLE libraries through {@link LibraryPlugin} (AnglePlugin) hence requires it to be installed on the device.
      * Useful for using newer ANGLE, patching ANGLE to overcome OpenGL ES restrictions or when nsbypass misbehaves on this device
      */
     class ExternalAngleProvider implements GLESProvider {
-        private final LibraryPlugin plugin;
-        public ExternalAngleProvider(LibraryPlugin plugin) {
-            this.plugin = plugin;
+        private final File egl;
+        private final File gles;
+        public ExternalAngleProvider(Context context) {
+            String nativeLibDir = context.getApplicationInfo().nativeLibraryDir;
+            this.egl = new File(nativeLibDir, ANGLE_EGL);
+            this.gles = new File(nativeLibDir, ANGLE_GLES);
         }
         public String type() {
             return "External ANGLE";
         }
         public String eglPath() {
-            return plugin.resolve(ANGLE_EGL).getAbsolutePath();
+            return egl.getAbsolutePath();
         }
         public String glesPath() {
-            return gles().getAbsolutePath();
+            return gles.getAbsolutePath();
         }
         public File egl() {
-            return plugin.resolve(ANGLE_EGL);
+            return egl;
         }
         public File gles() {
-            return plugin.resolve(ANGLE_GLES);
+            return gles;
         }
         public boolean supported() {
-            return plugin != null && plugin.checkLibraries(ANGLE_EGL, ANGLE_GLES);
+            return egl.exists() && gles.exists();
         }
         public boolean requiresNamespace() {
             return false;

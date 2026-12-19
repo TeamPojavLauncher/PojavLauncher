@@ -1,14 +1,17 @@
-package git.artdeell.mojo.game.render;
+package net.kdt.pojavlaunch.render;
 
-import static git.artdeell.mojo.CallbackBridge.windowHeight;
-import static git.artdeell.mojo.CallbackBridge.windowWidth;
+import static net.kdt.pojavlaunch.CallbackBridge.windowHeight;
+import static net.kdt.pojavlaunch.CallbackBridge.windowWidth;
 
 import android.content.Context;
+import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+
+import net.kdt.pojavlaunch.CallbackBridge;
 
 public class SurfaceViewSurfaceProvider implements SurfaceProvider {
     private SurfaceView mSurfaceView;

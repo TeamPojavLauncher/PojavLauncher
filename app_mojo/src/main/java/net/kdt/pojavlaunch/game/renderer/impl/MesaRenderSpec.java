@@ -1,20 +1,22 @@
-package git.artdeell.mojo.game.renderer.impl;
+package net.kdt.pojavlaunch.game.renderer.impl;
 
 import static android.os.Build.VERSION.SDK_INT;
 
 import android.content.Context;
+import android.util.Log;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.game.renderer.RenderSpec;
-import git.artdeell.mojo.game.renderer.def.Renderers;
-import git.artdeell.mojo.utils.plugins.LibraryPlugin;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.GpuUtils;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.game.renderer.GameRenderer;
+import net.kdt.pojavlaunch.game.renderer.RenderSpec;
+import net.kdt.pojavlaunch.game.renderer.def.Renderers;
+import net.kdt.pojavlaunch.plugins.LibraryPlugin;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.GpuUtils;
 
 import java.io.File;
 import java.util.Map;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 import git.artdeell.mojoexec.MojoExec;
 
 /**

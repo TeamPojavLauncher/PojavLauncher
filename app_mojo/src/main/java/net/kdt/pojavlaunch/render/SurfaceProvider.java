@@ -1,4 +1,4 @@
-package git.artdeell.mojo.game.render;
+package net.kdt.pojavlaunch.render;
 
 import android.content.Context;
 import android.view.Surface;
