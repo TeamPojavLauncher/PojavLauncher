@@ -1,6 +1,6 @@
-package git.artdeell.mojo.game.platform.cursor;
+package net.kdt.pojavlaunch.game.platform.cursor;
 
-import git.artdeell.mojo.game.platform.input.PlatformGrabListener;
+import net.kdt.pojavlaunch.game.platform.input.PlatformGrabListener;
 
 /**
  * Platform cursor implementor. Receives cursor updates

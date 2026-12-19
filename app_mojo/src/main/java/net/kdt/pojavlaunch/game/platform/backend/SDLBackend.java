@@ -1,12 +1,12 @@
-package git.artdeell.mojo.game.platform.backend;
+package net.kdt.pojavlaunch.game.platform.backend;
 
 import android.app.Activity;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.Surface;
 
-import git.artdeell.mojo.game.GameView;
-import git.artdeell.mojo.game.platform.Platform;
+import net.kdt.pojavlaunch.game.GameView;
+import net.kdt.pojavlaunch.game.platform.Platform;
 
 import git.mojo.sdl.SDL;
 import git.mojo.sdl.SDLActivity;

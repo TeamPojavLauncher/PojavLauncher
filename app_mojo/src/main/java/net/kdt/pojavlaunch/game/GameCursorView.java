@@ -1,4 +1,4 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -10,11 +10,11 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
-import git.artdeell.mojo.game.platform.Platform;
-import git.artdeell.mojo.game.platform.cursor.PlatformCursor;
-import git.artdeell.mojo.game.platform.cursor.PlatformCursorImplementor;
+import net.kdt.pojavlaunch.game.platform.Platform;
+import net.kdt.pojavlaunch.game.platform.cursor.PlatformCursor;
+import net.kdt.pojavlaunch.game.platform.cursor.PlatformCursorImplementor;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 /**
  * A view that draws the platform cursor on the screen

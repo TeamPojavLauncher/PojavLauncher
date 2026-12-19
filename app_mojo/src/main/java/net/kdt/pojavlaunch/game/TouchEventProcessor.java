@@ -1,12 +1,13 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
+import net.kdt.pojavlaunch.customcontrols.mouse.PointerTracker;
 import android.view.MotionEvent;
+import android.view.View;
 
+import net.kdt.pojavlaunch.game.platform.Platform;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import androidx.annotation.CallSuper;
 
-import git.artdeell.mojo.game.platform.Platform;
-import git.artdeell.mojo.input.mouse.PointerTracker;
-import git.artdeell.mojo.prefs.LauncherPreferences;
 
 public abstract class TouchEventProcessor {
     protected final PointerTracker mTracker = new PointerTracker();

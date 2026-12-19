@@ -1,12 +1,14 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
+import android.view.View;
 
-import git.artdeell.mojo.input.mouse.LeftClickGesture;
-import git.artdeell.mojo.input.mouse.RightClickGesture;
-import git.artdeell.mojo.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.customcontrols.mouse.LeftClickGesture;
+import net.kdt.pojavlaunch.customcontrols.mouse.PointerTracker;
+import net.kdt.pojavlaunch.customcontrols.mouse.RightClickGesture;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 public class InGameEventProcessor extends TouchEventProcessor {
     private final Handler mGestureHandler = new Handler(Looper.getMainLooper());

@@ -1,4 +1,4 @@
-package git.artdeell.mojo.game.platform.input;
+package net.kdt.pojavlaunch.game.platform.input;
 
 import android.view.KeyEvent;
 import android.view.MotionEvent;

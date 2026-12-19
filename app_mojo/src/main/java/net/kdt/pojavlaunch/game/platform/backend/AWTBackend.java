@@ -1,11 +1,11 @@
-package git.artdeell.mojo.game.platform.backend;
+package net.kdt.pojavlaunch.game.platform.backend;
 
 
 import android.view.Surface;
 
-import git.artdeell.mojo.CallbackBridge;
-import git.artdeell.mojo.awt.AWTBridge;
-import git.artdeell.mojo.game.platform.Platform;
+import net.kdt.pojavlaunch.CallbackBridge;
+import net.kdt.pojavlaunch.awt.AWTBridge;
+import net.kdt.pojavlaunch.game.platform.Platform;
 
 public class AWTBackend implements PlatformBackend {
     static {

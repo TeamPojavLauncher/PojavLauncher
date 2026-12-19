@@ -1,11 +1,11 @@
-package git.artdeell.mojo.game.platform.backend;
+package net.kdt.pojavlaunch.game.platform.backend;
 
 
 import android.view.MotionEvent;
 import android.view.Surface;
 
-import git.artdeell.mojo.LwjglGlfwKeycode;
-import git.artdeell.mojo.game.platform.Platform;
+import net.kdt.pojavlaunch.LwjglGlfwKeycode;
+import net.kdt.pojavlaunch.game.platform.Platform;
 
 import git.artdeell.dnbootstrap.glfw.GLFW;
 

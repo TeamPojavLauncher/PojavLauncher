@@ -1,15 +1,16 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
 import android.view.MotionEvent;
 import android.view.View;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.input.mouse.LeftClickGesture;
-import git.artdeell.mojo.input.mouse.Scroller;
-import git.artdeell.mojo.input.mouse.TapDetector;
-import git.artdeell.mojo.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.customcontrols.mouse.LeftClickGesture;
+import net.kdt.pojavlaunch.customcontrols.mouse.PointerTracker;
+import net.kdt.pojavlaunch.customcontrols.mouse.Scroller;
+import net.kdt.pojavlaunch.customcontrols.mouse.TapDetector;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
-import git.artdeell.mojo.CallbackBridge;
+import net.kdt.pojavlaunch.CallbackBridge;
 
 public class InGUIEventProcessor extends TouchEventProcessor {
     public static final float FINGER_SCROLL_THRESHOLD = Tools.dpToPx(6);

@@ -1,11 +1,11 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
-import static git.artdeell.mojo.CallbackBridge.windowRate;
-import static git.artdeell.mojo.game.GameActivity.touchCharInput;
-import static git.artdeell.mojo.utils.MCOptionUtils.getMcScale;
-import static git.artdeell.mojo.CallbackBridge.sendMouseButton;
-import static git.artdeell.mojo.CallbackBridge.windowHeight;
-import static git.artdeell.mojo.CallbackBridge.windowWidth;
+import static net.kdt.pojavlaunch.CallbackBridge.windowRate;
+import static net.kdt.pojavlaunch.game.GameActivity.touchCharInput;
+import static net.kdt.pojavlaunch.utils.MCOptionUtils.getMcScale;
+import static net.kdt.pojavlaunch.CallbackBridge.sendMouseButton;
+import static net.kdt.pojavlaunch.CallbackBridge.windowHeight;
+import static net.kdt.pojavlaunch.CallbackBridge.windowWidth;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -19,28 +19,31 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.RequiresApi;
 
-import git.artdeell.mojo.CallbackBridge;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.input.ControlLayout;
-import git.artdeell.mojo.input.gamepad.Gamepad;
-import git.artdeell.mojo.input.mouse.AndroidPointerCapture;
-import git.artdeell.mojo.game.platform.input.PlatformGrabListener;
-import git.artdeell.mojo.game.platform.Platform;
+import net.kdt.pojavlaunch.CallbackBridge;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.customcontrols.ControlLayout;
+import net.kdt.pojavlaunch.customcontrols.gamepad.Gamepad;
+import net.kdt.pojavlaunch.customcontrols.mouse.AndroidPointerCapture;
+import net.kdt.pojavlaunch.game.platform.input.PlatformGrabListener;
+import net.kdt.pojavlaunch.game.platform.Platform;
 
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.game.render.SurfaceProvider;
-import git.artdeell.mojo.game.render.SurfaceViewSurfaceProvider;
-import git.artdeell.mojo.game.render.TextureViewSurfaceProvider;
-import git.artdeell.mojo.utils.MCOptionUtils;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.render.SurfaceProvider;
+import net.kdt.pojavlaunch.render.SurfaceViewSurfaceProvider;
+import net.kdt.pojavlaunch.render.TextureViewSurfaceProvider;
+import net.kdt.pojavlaunch.utils.MCOptionUtils;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 import git.artdeell.mojoexec.MojoExec;
 
-import static git.artdeell.mojo.game.platform.Platform.PLATFORM;
+import static net.kdt.pojavlaunch.game.platform.Platform.PLATFORM;
+
+import java.util.Objects;
 
 /**
  * Class dealing with showing minecraft surface and taking inputs to dispatch them to minecraft

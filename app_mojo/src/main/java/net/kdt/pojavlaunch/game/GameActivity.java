@@ -1,13 +1,13 @@
-package git.artdeell.mojo.game;
+package net.kdt.pojavlaunch.game;
 
 
-import static git.artdeell.mojo.Tools.dialogForceClose;
-import static git.artdeell.mojo.game.platform.Platform.PLATFORM;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_ENABLE_GYRO;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_SUSTAINED_PERFORMANCE;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_USE_ALTERNATE_SURFACE;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_VIRTUAL_MOUSE_START;
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER;
+import static net.kdt.pojavlaunch.Tools.dialogForceClose;
+import static net.kdt.pojavlaunch.game.platform.Platform.PLATFORM;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ENABLE_GYRO;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_SUSTAINED_PERFORMANCE;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_USE_ALTERNATE_SURFACE;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_VIRTUAL_MOUSE_START;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -44,44 +44,47 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.kdt.LoggerView;
 
-import git.artdeell.mojo.BaseActivity;
-import git.artdeell.mojo.CallbackBridge;
-import git.artdeell.mojo.game.renderer.GameRenderer;
-import git.artdeell.mojo.utils.GpuUtils;
-import git.artdeell.mojo.utils.KeycodeUtils;
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.accounts.Accounts;
-import git.artdeell.mojo.input.ControlButtonMenuListener;
-import git.artdeell.mojo.input.ControlData;
-import git.artdeell.mojo.input.ControlDrawerData;
-import git.artdeell.mojo.input.ControlJoystickData;
-import git.artdeell.mojo.input.ControlLayout;
-import git.artdeell.mojo.input.CustomControls;
-import git.artdeell.mojo.input.EditorExitable;
-import git.artdeell.mojo.input.keyboard.TouchCharInput;
-import git.artdeell.mojo.input.mouse.GyroControl;
-import git.artdeell.mojo.input.mouse.HotbarView;
-import git.artdeell.mojo.instances.Instance;
-import git.artdeell.mojo.instances.Instances;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.game.platform.Platform;
-import git.artdeell.mojo.game.platform.backend.DummyBackend;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.prefs.QuickSettingSideDialog;
-import git.artdeell.mojo.services.GameService;
-import git.artdeell.mojo.tasks.AsyncAssetManager;
-import git.artdeell.mojo.utils.JREUtils;
-import git.artdeell.mojo.utils.MCOptionUtils;
-import git.artdeell.mojo.authenticator.accounts.Account;
-import git.artdeell.mojo.utils.jre.GameRunner;
+import net.kdt.pojavlaunch.BaseActivity;
+import net.kdt.pojavlaunch.CallbackBridge;
+import net.kdt.pojavlaunch.game.renderer.def.Renderers;
+import net.kdt.pojavlaunch.game.renderer.impl.GLESRenderSpec;
+import net.kdt.pojavlaunch.game.renderer.RenderSpec;
+import net.kdt.pojavlaunch.game.renderer.GameRenderer;
+import net.kdt.pojavlaunch.utils.GpuUtils;
+import net.kdt.pojavlaunch.utils.KeycodeUtils;
+import net.kdt.pojavlaunch.Logger;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.authenticator.accounts.Accounts;
+import net.kdt.pojavlaunch.customcontrols.ControlButtonMenuListener;
+import net.kdt.pojavlaunch.customcontrols.ControlData;
+import net.kdt.pojavlaunch.customcontrols.ControlDrawerData;
+import net.kdt.pojavlaunch.customcontrols.ControlJoystickData;
+import net.kdt.pojavlaunch.customcontrols.ControlLayout;
+import net.kdt.pojavlaunch.customcontrols.CustomControls;
+import net.kdt.pojavlaunch.customcontrols.EditorExitable;
+import net.kdt.pojavlaunch.customcontrols.keyboard.TouchCharInput;
+import net.kdt.pojavlaunch.customcontrols.mouse.GyroControl;
+import net.kdt.pojavlaunch.customcontrols.mouse.HotbarView;
+import net.kdt.pojavlaunch.instances.Instance;
+import net.kdt.pojavlaunch.instances.Instances;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.game.platform.Platform;
+import net.kdt.pojavlaunch.game.platform.backend.DummyBackend;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.prefs.QuickSettingSideDialog;
+import net.kdt.pojavlaunch.services.GameService;
+import net.kdt.pojavlaunch.tasks.AsyncAssetManager;
+import net.kdt.pojavlaunch.utils.JREUtils;
+import net.kdt.pojavlaunch.utils.MCOptionUtils;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.utils.jre.GameRunner;
 
 import java.io.File;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.Objects;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class GameActivity extends BaseActivity implements ControlButtonMenuListener, EditorExitable, ServiceConnection {
     public static final String INTENT_LAUNCH_VERSION = "intent_version";
@@ -413,6 +416,15 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         Logger.appendToLog("--------- Starting game with Launcher Debug!");
         Tools.printLauncherInfo(versionId, instance.getLaunchArgs(), mGameRenderer.getCurrentRenderer(), this);
         JREUtils.redirectAndPrintJRELog();
+
+        // Show Angelica + SFPEW notice
+        RenderSpec renderer = mGameRenderer.getCurrentRenderer();
+        Instance instance = Instances.loadSelectedInstance();
+        File gamedir = instance.getGameDirectory();
+        if (GameRunner.hasAngelica(gamedir) && renderer instanceof GLESRenderSpec.SFPEWRenderSpec) {
+            Toast.makeText(this, R.string.angelica_found_sfpew_notice, Toast.LENGTH_LONG).show();
+        }
+
         GameRunner.launchGame(this, account, instance, versionId, classpath, mGameRenderer);
         //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
         Tools.runOnUiThread(()-> mServiceBinder.isActive = false);

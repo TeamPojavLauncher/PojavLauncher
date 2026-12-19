@@ -1,9 +1,9 @@
-package git.artdeell.mojo.game.platform.input.gamepad;
+package net.kdt.pojavlaunch.game.platform.input.gamepad;
 
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 
-import git.artdeell.mojo.game.platform.input.PlatformGamepad;
+import net.kdt.pojavlaunch.game.platform.input.PlatformGamepad;
 
 import git.mojo.sdl.SDLControllerManager;
 
