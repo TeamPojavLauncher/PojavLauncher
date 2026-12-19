@@ -14,7 +14,7 @@
 		android:layout_width="wrap_content">
 
 
-		<git.artdeell.mojo.input.handleview.DrawerPullButton
+		<net.kdt.pojavlaunch.customcontrols.handleview.DrawerPullButton
 			android:id="@+id/drawer_button"
 			android:layout_width="40dp"
 			android:layout_height="20dp"
@@ -32,12 +32,12 @@
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintTop_toBottomOf="@id/drawer_button" />
 
-		<git.artdeell.mojo.input.ControlLayout
+		<net.kdt.pojavlaunch.customcontrols.ControlLayout
 			android:id="@+id/customctrl_controllayout"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent">
 
-		</git.artdeell.mojo.input.ControlLayout>
+		</net.kdt.pojavlaunch.customcontrols.ControlLayout>
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
 

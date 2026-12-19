@@ -23,17 +23,17 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>                         
 
     <application
-        android:name=".MojoApplication"
+        android:name="net.kdt.pojavlaunch.PojavApplication"
         android:allowBackup="true"
         android:allowNativeHeapPointerTagging="false"
         android:appCategory="game"
         android:hasFragileUserData="true"
         android:icon="@mipmap/ic_launcher"
         android:isGame="true"
-        android:label="@string/app_short_name"
+        android:label="@string/app_name"
         android:process=":launcher"
         android:resizeableActivity="true"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -42,7 +42,7 @@
         android:enableOnBackInvokedCallback="false"
         tools:ignore="UnusedAttribute">
         <activity
-            android:name=".MissingStorageActivity"
+            android:name="net.kdt.pojavlaunch.MissingStorageActivity"
             android:exported="false" />
 
         <meta-data
@@ -50,7 +50,7 @@
             android:value="ratio_float" />
 
         <activity
-            android:name=".TestStorageActivity"
+            android:name="net.kdt.pojavlaunch.TestStorageActivity"
             android:exported="true"
             android:label="@string/app_short_name"
             android:launchMode="singleTop">
@@ -61,11 +61,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LauncherActivity"
+            android:name="net.kdt.pojavlaunch.LauncherActivity"
             android:label="@string/app_short_name"
             android:windowSoftInputMode="adjustResize"/>
         <activity
-            android:name=".ImportControlActivity"
+            android:name="net.kdt.pojavlaunch.ImportControlActivity"
             android:configChanges="keyboard|keyboardHidden"
             android:exported="true"
             android:launchMode="singleInstance"
@@ -85,23 +85,23 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".FatalErrorActivity"
+            android:name="net.kdt.pojavlaunch.FatalErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
-        <activity android:name=".ShowErrorActivity"
+        <activity android:name="net.kdt.pojavlaunch.ShowErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
         <activity
-            android:name=".ExitActivity"
+            android:name="net.kdt.pojavlaunch.ExitActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
         <activity
             android:process=":gui_installer"
-            android:name=".awt.AWTActivity"
+            android:name="net.kdt.pojavlaunch.awt.AWTActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation|uiMode"
             android:screenOrientation="sensorLandscape" />
         <activity
-            android:name=".CustomControlsActivity"
+            android:name="net.kdt.pojavlaunch.CustomControlsActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:exported="false"
             android:screenOrientation="sensorLandscape">
@@ -112,14 +112,14 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".game.GameActivity"
+            android:name="net.kdt.pojavlaunch.game.GameActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation|uiMode"
             android:launchMode="singleTop"
             android:process=":game"
             android:screenOrientation="sensorLandscape" />
 
         <provider
-            android:name=".utils.scoped.FolderProvider"
+            android:name="net.kdt.pojavlaunch.scoped.FolderProvider"
             android:authorities="@string/storageProviderAuthorities"
             android:exported="true"
             android:grantUriPermissions="true"
@@ -129,19 +129,26 @@
             </intent-filter>
         </provider>
 
-        <service android:name=".services.ProgressService"
+        <service
+            android:name="net.kdt.pojavlaunch.mobileglues.MgQueryService"
+            android:exported="false"
+            android:process=":mgquery" />
+
+        <service android:name="net.kdt.pojavlaunch.services.ProgressService"
             android:foregroundServiceType="dataSync"/>
-        <service android:name=".services.GameService" android:process=":game"
+        <service android:name="net.kdt.pojavlaunch.services.GameService" android:process=":game"
             android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="This application is intended to run a 3rd-party piece of software which cannot be managed using the activity's saved instance state. This service is used for background persistence of this piece of software."/>
         </service>
     </application>
     <queries>
-        <package android:name="git.mojo.ffmpeg"/>
-        <package android:name="git.mojo.angle"/>
+        <package android:name="net.kdt.pojavlaunch.ffmpeg"/>
         <package android:name="git.mojo.zink"/>
         <package android:name="git.mojo.mesa"/>
+        <package android:name="net.kdt.pojavlaunch"/>
+        <package android:name="net.kdt.pojavlaunch.debug"/>
+        <package android:name="net.kdt.pojavlaunch.pub"/>
         <package android:name="git.artdeell.mojo"/>
         <package android:name="git.artdeell.mojo.debug"/>
         <package android:name="git.artdeell.mojo.pub"/>

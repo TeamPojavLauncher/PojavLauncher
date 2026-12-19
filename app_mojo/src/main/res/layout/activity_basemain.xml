@@ -15,12 +15,12 @@
 		android:layout_width="match_parent"
 		android:layout_height="match_parent">
 
-		<git.artdeell.mojo.input.ControlLayout
+		<net.kdt.pojavlaunch.customcontrols.ControlLayout
 			android:id="@+id/main_control_layout"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent">
 
-			<git.artdeell.mojo.game.GameView
+			<net.kdt.pojavlaunch.game.GameView
 				android:id="@+id/main_game_render_view"
 				android:layout_width="fill_parent"
 				android:layout_height="fill_parent"
@@ -29,7 +29,7 @@
 				android:descendantFocusability="blocksDescendants"
                 tools:ignore="UnusedAttribute">
 
-				<git.artdeell.mojo.game.GameCursorView
+				<net.kdt.pojavlaunch.game.GameCursorView
 					android:layout_height="match_parent"
 					android:layout_width="match_parent"
 					android:orientation="vertical"
@@ -39,10 +39,10 @@
 					android:visibility="gone"
 					app:defaultCursorDrawable="@drawable/ic_mouse_pointer"/>
 
-			</git.artdeell.mojo.game.GameView>
+			</net.kdt.pojavlaunch.game.GameView>
 
 
-			<git.artdeell.mojo.input.keyboard.TouchCharInput
+			<net.kdt.pojavlaunch.customcontrols.keyboard.TouchCharInput
 				android:id="@+id/mainTouchCharInput"
 				android:layout_width="1dp"
 				android:layout_height="1dp"
@@ -52,19 +52,19 @@
 				android:inputType="textFilter|textImeMultiLine|textAutoComplete|textAutoCorrect"
 				tools:ignore="TouchTargetSizeCheck" />
 
-			<git.artdeell.mojo.input.handleview.DrawerPullButton
+			<net.kdt.pojavlaunch.customcontrols.handleview.DrawerPullButton
 				android:id="@+id/drawer_button"
 				android:layout_width="40dp"
 				android:layout_height="20dp"
 				android:padding="8dp"
 				android:elevation="10dp"
 				android:layout_gravity="center_horizontal"/>
-			<git.artdeell.mojo.input.mouse.HotbarView
+			<net.kdt.pojavlaunch.customcontrols.mouse.HotbarView
 				android:id="@+id/hotbar_view"
 				android:layout_width="0px"
 				android:layout_height="0px"/>
 
-		</git.artdeell.mojo.input.ControlLayout>
+		</net.kdt.pojavlaunch.customcontrols.ControlLayout>
 
 		<FrameLayout
 			android:id="@+id/main_loading_screen"
