@@ -1,8 +1,10 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+
+import net.kdt.pojavlaunch.R;
 
 public class MissingStorageActivity extends AppCompatActivity {
     @Override

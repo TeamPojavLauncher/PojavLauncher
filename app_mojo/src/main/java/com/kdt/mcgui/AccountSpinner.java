@@ -27,24 +27,24 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 
-import git.artdeell.mojo.MojoApplication;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.AuthType;
-import git.artdeell.mojo.authenticator.BackgroundLogin;
-import git.artdeell.mojo.authenticator.accounts.Accounts;
-import git.artdeell.mojo.authenticator.accounts.Account;
-import git.artdeell.mojo.authenticator.listener.LoginListener;
-import git.artdeell.mojo.extra.ExtraConstants;
-import git.artdeell.mojo.extra.ExtraCore;
-import git.artdeell.mojo.extra.ExtraListener;
-import git.artdeell.mojo.progresskeeper.ProgressKeeper;
+import net.kdt.pojavlaunch.PojavApplication;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.authenticator.AuthType;
+import net.kdt.pojavlaunch.authenticator.BackgroundLogin;
+import net.kdt.pojavlaunch.authenticator.accounts.Accounts;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.authenticator.listener.LoginListener;
+import net.kdt.pojavlaunch.extra.ExtraConstants;
+import net.kdt.pojavlaunch.extra.ExtraCore;
+import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Objects;
 
 import fr.spse.extended_view.ExtendedTextView;
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class AccountSpinner extends AppCompatSpinner implements LoginListener, AdapterView.OnItemSelectedListener, ValueAnimator.AnimatorUpdateListener {
     private Adapter mAdapter;
@@ -140,7 +140,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     }
 
     private void reload() {
-        MojoApplication.sExecutorService.execute(()->{
+        PojavApplication.sExecutorService.execute(()->{
             try {
                 Accounts accounts = Accounts.load();
                 Tools.runOnUiThread(()->refresh(accounts));

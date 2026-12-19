@@ -1,10 +1,11 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,28 +26,30 @@ import androidx.fragment.app.FragmentManager;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.authenticator.accounts.Accounts;
-import git.artdeell.mojo.extra.ExtraConstants;
-import git.artdeell.mojo.extra.ExtraCore;
-import git.artdeell.mojo.extra.ExtraListener;
-import git.artdeell.mojo.fragments.MainMenuFragment;
-import git.artdeell.mojo.fragments.MicrosoftLoginFragment;
-import git.artdeell.mojo.fragments.SelectAuthFragment;
-import git.artdeell.mojo.instances.Instance;
-import git.artdeell.mojo.instances.InstanceInstaller;
-import git.artdeell.mojo.instances.Instances;
-import git.artdeell.mojo.utils.lifecycle.ContextAwareDoneListener;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.modding.modpacks.imagecache.IconCacheJanitor;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
-import git.artdeell.mojo.progresskeeper.ProgressKeeper;
-import git.artdeell.mojo.progresskeeper.TaskCountListener;
-import git.artdeell.mojo.services.ProgressServiceKeeper;
-import git.artdeell.mojo.tasks.mojson.MoJsonExtras;
-import git.artdeell.mojo.tasks.AsyncVersionList;
-import git.artdeell.mojo.tasks.mojson.MoJsonDownloader;
-import git.artdeell.mojo.utils.NotificationUtils;
+import net.kdt.pojavlaunch.authenticator.accounts.Accounts;
+import net.kdt.pojavlaunch.extra.ExtraConstants;
+import net.kdt.pojavlaunch.extra.ExtraCore;
+import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.fragments.MainMenuFragment;
+import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
+import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
+import net.kdt.pojavlaunch.instances.Instance;
+import net.kdt.pojavlaunch.instances.InstanceInstaller;
+import net.kdt.pojavlaunch.instances.Instances;
+import net.kdt.pojavlaunch.lifecycle.ContextAwareDoneListener;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.modloaders.modpacks.imagecache.IconCacheJanitor;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
+import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
+import net.kdt.pojavlaunch.progresskeeper.TaskCountListener;
+import net.kdt.pojavlaunch.services.ProgressServiceKeeper;
+import net.kdt.pojavlaunch.tasks.MoJsonExtras;
+import net.kdt.pojavlaunch.tasks.AsyncVersionList;
+import net.kdt.pojavlaunch.tasks.MoJsonDownloader;
+import net.kdt.pojavlaunch.utils.NotificationUtils;
+
+import net.kdt.pojavlaunch.R;
 
 public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
@@ -158,7 +161,7 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_mojo_ui);
+        setContentView(R.layout.activity_pojav_launcher);
         MoJsonDownloader.prepareSubstitutionMap(getAssets());
 
         try {
@@ -180,7 +183,7 @@ public class LauncherActivity extends BaseActivity {
         );
         checkNotificationPermission();
         if(LauncherPreferences.PREF_MIGRATION_NOTICE)
-            MojoApplication.sExecutorService.submit(this::checkPreviousInstalls);
+            PojavApplication.sExecutorService.submit(this::checkPreviousInstalls);
 
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -290,7 +293,7 @@ public class LauncherActivity extends BaseActivity {
 
     // Call async
     private void checkPreviousInstalls(){
-        final String[] packages = {"git.artdeell.mojo", "git.artdeell.mojo.debug", "git.artdeell.mojo.pub"};
+        final String[] packages = {"net.kdt.pojavlaunch", "net.kdt.pojavlaunch.debug", "net.kdt.pojavlaunch.pub"};
         for(String s : packages){
             Intent i = getPackageManager().getLaunchIntentForPackage(s);
             if(i == null) continue;

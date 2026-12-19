@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -12,8 +12,8 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
-import git.artdeell.mojo.input.LayoutBitmaps;
-import git.artdeell.mojo.utils.FileUtils;
+import net.kdt.pojavlaunch.customcontrols.LayoutBitmaps;
+import net.kdt.pojavlaunch.utils.FileUtils;
 
 import org.apache.commons.io.IOUtils;
 import org.json.JSONException;
@@ -24,6 +24,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+
+import net.kdt.pojavlaunch.R;
 
 /**
  * An activity dedicated to importing control files.

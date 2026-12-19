@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -9,10 +9,12 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import git.artdeell.mojo.utils.lifecycle.ContextExecutorTask;
-import git.artdeell.mojo.utils.NotificationUtils;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutorTask;
+import net.kdt.pojavlaunch.utils.NotificationUtils;
 
 import java.io.Serializable;
+
+import net.kdt.pojavlaunch.R;
 
 public class ShowErrorActivity extends Activity {
 

@@ -20,19 +20,19 @@ import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.FragmentActivity;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
-import git.artdeell.mojo.MojoApplication;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.extra.ExtraConstants;
-import git.artdeell.mojo.extra.ExtraCore;
-import git.artdeell.mojo.extra.ExtraListener;
-import git.artdeell.mojo.fragments.InstanceEditorFragment;
-import git.artdeell.mojo.fragments.ProfileTypeSelectFragment;
-import git.artdeell.mojo.instances.DisplayInstance;
-import git.artdeell.mojo.instances.Instances;
-import git.artdeell.mojo.instances.InstanceAdapter;
-import git.artdeell.mojo.instances.InstanceAdapterExtra;
+import net.kdt.pojavlaunch.PojavApplication;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.extra.ExtraConstants;
+import net.kdt.pojavlaunch.extra.ExtraCore;
+import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.fragments.InstanceEditorFragment;
+import net.kdt.pojavlaunch.fragments.ProfileTypeSelectFragment;
+import net.kdt.pojavlaunch.instances.DisplayInstance;
+import net.kdt.pojavlaunch.instances.Instances;
+import net.kdt.pojavlaunch.instances.InstanceAdapter;
+import net.kdt.pojavlaunch.instances.InstanceAdapterExtra;
 
 import java.io.IOException;
 
@@ -99,7 +99,7 @@ public class mcVersionSpinner extends ExtendedTextView {
 
     /** Reload profiles from the file, forcing the spinner to consider the new data */
     public void reloadProfiles() {
-        MojoApplication.sExecutorService.execute(()->{
+        PojavApplication.sExecutorService.execute(()->{
             try {
                 final Instances instances = Instances.loadDisplay();
                 Tools.runOnUiThread(()->applyInstances(instances));

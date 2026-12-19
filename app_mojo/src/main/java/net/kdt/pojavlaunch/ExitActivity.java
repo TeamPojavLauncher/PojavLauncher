@@ -1,6 +1,6 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
-import static git.artdeell.mojo.Tools.shareLog;
+import static net.kdt.pojavlaunch.Tools.shareLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -12,6 +12,8 @@ import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import net.kdt.pojavlaunch.R;
 
 @Keep
 public class ExitActivity extends AppCompatActivity {

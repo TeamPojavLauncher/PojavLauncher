@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -8,6 +8,8 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import net.kdt.pojavlaunch.R;
 
 public class FatalErrorActivity extends AppCompatActivity {
 

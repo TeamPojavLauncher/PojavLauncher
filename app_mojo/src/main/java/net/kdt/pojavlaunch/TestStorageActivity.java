@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.Manifest;
 import android.app.Activity;
@@ -14,8 +14,10 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.tasks.AsyncAssetManager;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.tasks.AsyncAssetManager;
+
+import net.kdt.pojavlaunch.R;
 
 public class TestStorageActivity extends Activity {
     private final int REQUEST_STORAGE_REQUEST_CODE = 1;

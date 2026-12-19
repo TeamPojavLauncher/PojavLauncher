@@ -1,8 +1,7 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 
-import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -13,11 +12,13 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.tasks.AsyncAssetManager;
-import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.utils.LocaleUtils;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import android.app.Application;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.tasks.AsyncAssetManager;
+import net.kdt.pojavlaunch.tasks.MoJsonDownloader;
+import net.kdt.pojavlaunch.utils.FileUtils;
+import net.kdt.pojavlaunch.utils.LocaleUtils;
 
 import java.io.File;
 import java.io.PrintStream;
@@ -30,14 +31,17 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-public class MojoApplication extends Application {
-	public static final String CRASH_REPORT_TAG = "MojoCrashReport";
+import net.kdt.pojavlaunch.BuildConfig;
+import net.kdt.pojavlaunch.R;
+
+public class PojavApplication extends Application {
+	public static final String CRASH_REPORT_TAG = "PojavCrashReport";
 	public static final ExecutorService sExecutorService = new ThreadPoolExecutor(4, 4, 500, TimeUnit.MILLISECONDS,  new LinkedBlockingQueue<>());
 
 	private void installFatalErrorHandler() {
 		Thread.setDefaultUncaughtExceptionHandler((thread, th) -> {
 			boolean storagePermAllowed = (Build.VERSION.SDK_INT < 23 || Build.VERSION.SDK_INT >= 29 ||
-					ActivityCompat.checkSelfPermission(MojoApplication.this, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) && Tools.checkStorageRoot(MojoApplication.this);
+					ActivityCompat.checkSelfPermission(PojavApplication.this, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) && Tools.checkStorageRoot(PojavApplication.this);
 			File crashFile = new File(storagePermAllowed ? Tools.DIR_GAME_HOME : Tools.DIR_DATA, "latestcrash.txt");
 			try {
 				// Write to file, since some devices may not able to show error
@@ -58,7 +62,7 @@ public class MojoApplication extends Application {
 				Log.e(CRASH_REPORT_TAG, " - The crash stack trace was:", th);
 			}
 
-			FatalErrorActivity.showError(MojoApplication.this, crashFile.getAbsolutePath(), storagePermAllowed, th);
+			FatalErrorActivity.showError(PojavApplication.this, crashFile.getAbsolutePath(), storagePermAllowed, th);
 			Tools.fullyExit();
 		});
 	}

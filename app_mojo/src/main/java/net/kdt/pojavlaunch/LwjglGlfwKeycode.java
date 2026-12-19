@@ -28,7 +28,7 @@
  *
  *************************************************************************/
 
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 @SuppressWarnings("unused")
 public class LwjglGlfwKeycode {

@@ -1,12 +1,13 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import static android.os.Build.VERSION.SDK_INT;
-import static git.artdeell.mojo.MojoApplication.sExecutorService;
+import static net.kdt.pojavlaunch.PojavApplication.sExecutorService;
 
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -48,23 +49,23 @@ import androidx.fragment.app.FragmentManager;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import git.artdeell.mojo.awt.AWTActivity;
-import git.artdeell.mojo.game.GameActivity;
-import git.artdeell.mojo.game.renderer.RenderSpec;
-import git.artdeell.mojo.instances.Instance;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutorTask;
-import git.artdeell.mojo.utils.HashUtils;
-import git.artdeell.mojo.utils.maven.MavenName;
-import git.artdeell.mojo.utils.maven.MavenNameAdapter;
-import git.artdeell.mojo.utils.memory.MemoryHoleFinder;
-import git.artdeell.mojo.utils.memory.SelfMapsParser;
-import git.artdeell.mojo.multirt.MultiRTUtils;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.utils.GpuUtils;
-import git.artdeell.mojo.value.DependentLibrary;
-import git.artdeell.mojo.value.LibraryArtifact;
+import net.kdt.pojavlaunch.awt.AWTActivity;
+import net.kdt.pojavlaunch.game.GameActivity;
+import net.kdt.pojavlaunch.game.renderer.RenderSpec;
+import net.kdt.pojavlaunch.instances.Instance;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutorTask;
+import net.kdt.pojavlaunch.utils.HashUtils;
+import net.kdt.pojavlaunch.utils.maven.MavenName;
+import net.kdt.pojavlaunch.utils.maven.MavenNameAdapter;
+import net.kdt.pojavlaunch.utils.memory.MemoryHoleFinder;
+import net.kdt.pojavlaunch.utils.memory.SelfMapsParser;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.FileUtils;
+import net.kdt.pojavlaunch.utils.GpuUtils;
+import net.kdt.pojavlaunch.value.DependentLibrary;
+import net.kdt.pojavlaunch.value.LibraryArtifact;
 
 import org.apache.commons.io.IOUtils;
 
@@ -85,19 +86,22 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+import net.kdt.pojavlaunch.BuildConfig;
+import net.kdt.pojavlaunch.R;
+
 @SuppressWarnings("IOStreamConstructor")
 public final class Tools {
     public static final String MAVEN_CENTRAL = "https://maven-central-eu.storage-download.googleapis.com/maven2/";
     public  static final float BYTE_TO_MB = 1024 * 1024;
     public static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-    public static String APP_NAME = "MojoLauncher";
+    public static String APP_NAME = "PojavLauncher";
 
     public static final Gson GLOBAL_GSON = new GsonBuilder()
             .registerTypeAdapter(MavenName.class, new MavenNameAdapter())
             .setPrettyPrinting()
             .create();
 
-    public static final String URL_HOME = "https://mojolauncher.ru";
+    public static final String URL_HOME = "https://pojav.ru";
     public static String NATIVE_LIB_DIR;
     public static String DIR_DATA; //Initialized later to get context
     public static File DIR_CACHE;
@@ -106,7 +110,6 @@ public final class Tools {
 
     // New since 3.3.1
     public static String DIR_ACCOUNT_NEW;
-    // PojavLauncher is left for compatibility purposes
     public static String DIR_GAME_HOME = Environment.getExternalStorageDirectory().getAbsolutePath() + "/games/PojavLauncher";
     public static String DIR_GAME_NEW;
 
@@ -124,13 +127,12 @@ public final class Tools {
     public static final Object WAIT_OBJECT = new Object();
 
 
-    private static @Nullable File getAppStorageRoot(Context ctx) {
+    private static @Nullable File getPojavStorageRoot(Context ctx) {
         if(SDK_INT >= 29) {
             return ctx.getExternalFilesDir(null);
         }
         File externalStorageDirectory = Environment.getExternalStorageDirectory();
         if(externalStorageDirectory == null) return null;
-        // PojavLauncher is left for compatibility purposes
         File launcherRoot = new File(externalStorageDirectory,"games/PojavLauncher");
         if(!Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState(launcherRoot))) return null;
         return launcherRoot;
@@ -142,7 +144,7 @@ public final class Tools {
      * @return true if storage is fine, false if storage is not accessible
      */
     public static boolean checkStorageRoot(Context context) {
-        return getAppStorageRoot(context) != null;
+        return getPojavStorageRoot(context) != null;
     }
 
     /**
@@ -182,7 +184,7 @@ public final class Tools {
      */
     public static void initStorageConstants(Context ctx){
         initEarlyConstants(ctx);
-        File appStorageRoot = getAppStorageRoot(ctx);
+        File appStorageRoot = getPojavStorageRoot(ctx);
         if(appStorageRoot == null) throw new RuntimeException("Whoops! You have to put the SD into your phone.");
         DIR_GAME_HOME = appStorageRoot.getAbsolutePath();
         DIR_GAME_NEW = DIR_GAME_HOME + "/.minecraft";
@@ -918,6 +920,34 @@ public final class Tools {
         Intent intent = new Intent(context, LauncherActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.getApplicationContext().startActivity(intent);
+    }
+
+    @SuppressLint("DefaultLocale")
+    public static String formatFileSize(long bytes) {
+        if (bytes <= 0) return "0 B";
+
+        final String[] units = {"B", "KB", "MB", "GB"};
+        int unitIndex = 0;
+        double value = bytes;
+        while (value >= 1024 && unitIndex < units.length - 1) {
+            value /= 1024;
+            unitIndex++;
+        }
+        return String.format("%.2f %s", value, units[unitIndex]);
+    }
+
+    /**
+     * Shows a one-time license reminder dialog to encourage users to purchase Minecraft.
+     * Very useful to shut MisterDNEH / TOWO's mouth off.
+     * The dialog only appears once per device (tracked via LauncherPreferences).
+     * This is displayed to free-tier local account users as a gentle reminder.
+     */
+    public static void maybeShowLicenseNag(Context context){
+        if(!LauncherPreferences.DEFAULT_PREF.getBoolean("licenseNagged", false)){
+            Tools.dialog(context, context.getString(R.string.local_login_buy_game_title), context.getString(R.string.local_login_buy_game));
+            // Mark as shown so it doesn't appear again
+            LauncherPreferences.DEFAULT_PREF.edit().putBoolean("licenseNagged", true).apply();
+        }
     }
 
     public static void maybeClearList(List<?> list) {

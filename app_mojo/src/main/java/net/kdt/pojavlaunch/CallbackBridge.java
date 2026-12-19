@@ -1,6 +1,6 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
-import static git.artdeell.mojo.game.platform.Platform.PLATFORM;
+import static net.kdt.pojavlaunch.game.platform.Platform.PLATFORM;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -9,8 +9,8 @@ import android.view.KeyEvent;
 
 import androidx.annotation.Keep;
 
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.game.platform.Platform;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.game.platform.Platform;
 
 import java.io.File;
 

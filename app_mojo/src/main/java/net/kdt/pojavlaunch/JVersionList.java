@@ -1,12 +1,8 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import androidx.annotation.Keep;
 import java.util.*;
-import git.artdeell.mojo.value.*;
-
-import git.artdeell.mojo.value.ClientInfo;
-import git.artdeell.mojo.value.DependentLibrary;
-import git.artdeell.mojo.value.MoJsonRule;
+import net.kdt.pojavlaunch.value.*;
 
 @Keep
 @SuppressWarnings("unused") // all unused fields here are parts of JSON structures

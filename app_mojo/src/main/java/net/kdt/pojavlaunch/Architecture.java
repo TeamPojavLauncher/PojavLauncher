@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.os.Build;
 

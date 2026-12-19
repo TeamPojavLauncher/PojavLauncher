@@ -12,8 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.Logger;
+import net.kdt.pojavlaunch.R;
 
 /**
  * A class able to display logs to the user.

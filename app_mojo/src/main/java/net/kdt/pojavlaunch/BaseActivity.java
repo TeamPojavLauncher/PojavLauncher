@@ -1,4 +1,4 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
 import android.content.*;
 import android.content.res.Configuration;
@@ -6,11 +6,9 @@ import android.os.*;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.*;
-import git.artdeell.mojo.utils.*;
+import net.kdt.pojavlaunch.utils.*;
 
-import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_IGNORE_NOTCH;
-
-import git.artdeell.mojo.utils.LocaleUtils;
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_IGNORE_NOTCH;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
