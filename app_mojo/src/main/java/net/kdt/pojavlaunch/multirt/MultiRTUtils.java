@@ -1,6 +1,6 @@
-package git.artdeell.mojo.multirt;
+package net.kdt.pojavlaunch.multirt;
 
-import static git.artdeell.mojo.Tools.NATIVE_LIB_DIR;
+import static net.kdt.pojavlaunch.Tools.NATIVE_LIB_DIR;
 import static org.apache.commons.io.FileUtils.listFiles;
 import static org.apache.commons.io.FileUtils.write;
 
@@ -9,10 +9,12 @@ import android.util.Log;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.R;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.utils.MathUtils;
-import git.artdeell.mojo.utils.jre.JavaRunner;
+import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.Architecture;
+import net.kdt.pojavlaunch.NewJREUtil;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.utils.MathUtils;
+import net.kdt.pojavlaunch.utils.jre.JavaRunner;
 
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
@@ -53,6 +55,20 @@ public class MultiRTUtils {
         else throw new RuntimeException("The runtime directory does not exist");
 
         return runtimes;
+    }
+
+    public static List<NewJREUtil.ExternalRuntime> getRuntimesToDownload() {
+        List<NewJREUtil.ExternalRuntime> runtimesToDownload = new ArrayList<>();
+        NewJREUtil.ExternalRuntime[] downloadableRuntimes = NewJREUtil.ExternalRuntime.values();
+
+        for (NewJREUtil.ExternalRuntime downloadableruntime : downloadableRuntimes) {
+            if(getExactJreName(downloadableruntime.majorVersion) == null){
+                // x86 isn't supported for JRE21+
+                if (!(Tools.DEVICE_ARCHITECTURE == Architecture.ARCH_X86 && downloadableruntime.majorVersion >= 21))
+                    runtimesToDownload.add(downloadableruntime);
+            }
+        }
+        return runtimesToDownload;
     }
 
     public static String getExactJreName(int majorVersion) {
@@ -242,7 +258,7 @@ public class MultiRTUtils {
     }
 
     private static void uncompressTarXZ(final InputStream tarFileInputStream, final File dest) throws IOException {
-        git.artdeell.mojo.utils.FileUtils.ensureDirectory(dest);
+        net.kdt.pojavlaunch.utils.FileUtils.ensureDirectory(dest);
 
         byte[] buffer = new byte[8192];
         try(TarArchiveInputStream tarIn = new TarArchiveInputStream(new XZCompressorInputStream(tarFileInputStream))) {
@@ -254,7 +270,7 @@ public class MultiRTUtils {
                 ProgressLayout.setProgress(ProgressLayout.UNPACK_RUNTIME, 100, R.string.global_unpacking, tarEntryName);
 
                 File destPath = new File(dest, tarEntry.getName());
-                git.artdeell.mojo.utils.FileUtils.ensureParentDirectory(destPath);
+                net.kdt.pojavlaunch.utils.FileUtils.ensureParentDirectory(destPath);
                 if (tarEntry.isSymbolicLink()) {
                     try {
                         // android.system.Os
@@ -264,7 +280,7 @@ public class MultiRTUtils {
                         Log.e("MultiRT", e.toString());
                     }
                 } else if (tarEntry.isDirectory()) {
-                    git.artdeell.mojo.utils.FileUtils.ensureDirectory(destPath);
+                    net.kdt.pojavlaunch.utils.FileUtils.ensureDirectory(destPath);
                 } else if (!destPath.exists() || destPath.length() != tarEntry.getSize()) {
                     FileOutputStream os = new FileOutputStream(destPath);
                     IOUtils.copyLarge(tarIn, os, buffer);

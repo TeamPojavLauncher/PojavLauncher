@@ -1,4 +1,4 @@
-package git.artdeell.mojo.multirt;
+package net.kdt.pojavlaunch.multirt;
 
 import android.content.Context;
 import android.database.DataSetObserver;
@@ -11,7 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 import java.util.List;
 

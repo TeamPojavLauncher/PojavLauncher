@@ -1,37 +1,42 @@
-package git.artdeell.mojo.utils.jre;
+package net.kdt.pojavlaunch.utils.jre;
+
+import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER;
 
 import android.content.Context;
 import android.util.ArrayMap;
+import android.content.Context;
 import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import git.artdeell.mojo.Architecture;
-import git.artdeell.mojo.JVersionList;
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.accounts.Account;
-import git.artdeell.mojo.game.renderer.def.Renderers;
-import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
-import git.artdeell.mojo.instances.Instance;
-import git.artdeell.mojo.utils.DownloadUtils;
-import git.artdeell.mojo.utils.lifecycle.LifecycleAwareAlertDialog;
-import git.artdeell.mojo.multirt.MultiRTUtils;
-import git.artdeell.mojo.multirt.Runtime;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.game.renderer.GameRenderer;
-import git.artdeell.mojo.game.renderer.RenderSpec;
-import git.artdeell.mojo.utils.DateUtils;
-import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.utils.GpuUtils;
-import git.artdeell.mojo.utils.GameOptionsUtils;
-import git.artdeell.mojo.utils.JREUtils;
-import git.artdeell.mojo.utils.JSONUtils;
-import git.artdeell.mojo.utils.MCOptionUtils;
-import git.artdeell.mojo.utils.OldVersionsUtils;
-import git.artdeell.mojo.utils.plugins.LibraryPlugin;
+import net.kdt.pojavlaunch.Architecture;
+import net.kdt.pojavlaunch.JVersionList;
+import net.kdt.pojavlaunch.Logger;
+import net.kdt.pojavlaunch.utils.maven.MavenName;
+import net.kdt.pojavlaunch.value.DependentLibrary;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.game.renderer.def.Renderers;
+import net.kdt.pojavlaunch.game.renderer.impl.GLESRenderSpec;
+import net.kdt.pojavlaunch.instances.Instance;
+import net.kdt.pojavlaunch.utils.DownloadUtils;
+import net.kdt.pojavlaunch.lifecycle.LifecycleAwareAlertDialog;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.multirt.Runtime;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.game.renderer.GameRenderer;
+import net.kdt.pojavlaunch.game.renderer.RenderSpec;
+import net.kdt.pojavlaunch.utils.DateUtils;
+import net.kdt.pojavlaunch.utils.FileUtils;
+import net.kdt.pojavlaunch.utils.GpuUtils;
+import net.kdt.pojavlaunch.utils.GameOptionsUtils;
+import net.kdt.pojavlaunch.utils.JREUtils;
+import net.kdt.pojavlaunch.utils.JSONUtils;
+import net.kdt.pojavlaunch.utils.MCOptionUtils;
+import net.kdt.pojavlaunch.utils.OldVersionsUtils;
+import net.kdt.pojavlaunch.plugins.LibraryPlugin;
 
 import java.io.File;
 import java.io.IOException;
@@ -42,7 +47,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class GameRunner {
     /**
@@ -69,13 +74,40 @@ public class GameRunner {
      * @param gameDir current game directory
      * @return whether Angelica is installed
      */
-    private static boolean hasAngelica(File gameDir) {
+    public static boolean hasAngelica(File gameDir) {
         File modsDir = new File(gameDir, "mods");
         File[] mods = modsDir.listFiles(file -> file.isFile() && file.getName().endsWith(".jar"));
         if(mods == null) return false;
         for(File file : mods) {
             String name = file.getName();
             if(name.contains("angelica")) return true;
+        }
+        return false;
+    }
+
+    public static boolean hasReplay(File gameDir) {
+        File modsDir = new File(gameDir, "mods");
+        File[] mods = modsDir.listFiles(file -> file.isFile() && file.getName().endsWith(".jar"));
+        if(mods == null) return false;
+        for(File file : mods) {
+            String name = file.getName().toLowerCase(); //bhai kids protector
+            if(name.contains("replay")) return true;
+        }
+        return false;
+    }
+
+    public static boolean hasFfmpeg(Context context) {
+        LibraryPlugin ffmpeg = LibraryPlugin.discoverPlugin(context, LibraryPlugin.ID_FFMPEG_PLUGIN);
+        return ffmpeg != null;
+   }
+
+    public static boolean hasVkMod(File gameDir) {
+        File modsDir = new File(gameDir, "mods");
+        File[] mods = modsDir.listFiles(file -> file.isFile() && file.getName().endsWith(".jar"));
+        if(mods == null) return false;
+        for(File file : mods) {
+            String name = file.getName().toLowerCase(); //bhai kids protector
+            if(name.contains("vulkan")) return true;
         }
         return false;
     }
@@ -92,8 +124,8 @@ public class GameRunner {
      * @return whether the GPU is affected by the Large Thin Wrapper render distance issue on vanilla
      */
 
-    private static boolean affectedByRenderDistanceIssue(JVersionList.Version version) throws ParseException {
-        if(LauncherPreferences.PREF_USE_ANGLE) return false;
+    private static boolean affectedByRenderDistanceIssue(JVersionList.Version version, Instance instance) throws ParseException {
+        if(instance.shouldUseAngle()) return false;
         GpuUtils.GLInfo info = GpuUtils.getGlInfo();
         return info.isAdreno() &&
                 info.glesMajorVersion >= 3 &&
@@ -101,8 +133,8 @@ public class GameRunner {
                 DateUtils.dateBefore(DateUtils.getOriginalReleaseDate(version), 2025, 2, 25);
     }
 
-    private static boolean checkRenderDistance(JVersionList.Version version, File gamedir) throws ParseException {
-        if(!affectedByRenderDistanceIssue(version)) return false;
+    private static boolean checkRenderDistance(JVersionList.Version version, File gamedir, Instance instance) throws ParseException {
+        if(!affectedByRenderDistanceIssue(version, instance)) return false;
         if(hasSodium(gamedir)) return false;
         try {
             MCOptionUtils.load();
@@ -190,6 +222,9 @@ public class GameRunner {
         File gamedir = instance.getGameDirectory();
         JVersionList.Version versionInfo = Tools.getVersionInfo(versionId);
         // We don't need the library list, the asset index, client download info for the code below
+        // Needed for MioLibPatcher flags, read before the library list is dropped
+        final boolean usesLwjgl2 = isLwjgl2(versionInfo.libraries);
+        final String[] asmVersion = findAsmVersion(versionInfo.libraries);
         versionInfo.libraries = null;
         versionInfo.downloads = null;
 
@@ -217,7 +252,7 @@ public class GameRunner {
 
         boolean isLtw = renderer instanceof GLESRenderSpec.LTWRenderSpec;
 
-        if(isLtw && checkRenderDistance(versionInfo, gamedir)) {
+        if(isLtw && checkRenderDistance(versionInfo, gamedir, instance)) {
             if(showDialog(activity, R.string.ltw_render_distance_warning_msg)) return;
             // If the code goes here, it means that the user clicked "OK". Fix the render distance.
             try {
@@ -299,6 +334,7 @@ public class GameRunner {
         FileUtils.ensureDirectory(lwjglExtractDir);
         javaArgList.add("-Dorg.lwjgl.system.SharedLibraryExtractPath="+lwjglExtractDir.getAbsolutePath());
 
+        addMioLibPatcherArgs(javaArgList, usesLwjgl2, asmVersion);
         addAuthlibInjectorArgs(javaArgList, account);
         addNoBlocklistArgs(javaArgList);
 
@@ -382,6 +418,64 @@ public class GameRunner {
         String injectorUrl = account.authType.injectorUrl;
         if(injectorUrl == null) return;
         javaArgList.add("-javaagent:"+Tools.DIR_DATA+"/authlib-injector/authlib-injector.jar="+injectorUrl);
+    }
+
+    private static void addMioLibPatcherArgs(List<String> javaArgList, boolean usesLwjgl2, String[] asmVersion) {
+        // Adds/changes methods for compatibility
+        // FIXME: May fail if not the first agent
+        javaArgList.add("-javaagent:" + new File(Tools.DIR_DATA, "MioLibPatcher/MioLibPatcher.jar").getAbsolutePath());
+        // Only needed for lwjglx
+        if (usesLwjgl2) javaArgList.add("-Dmiolibpatcher.alc10=true");
+
+        if (asmVersion != null && asmVersion.length >= 3) {
+            // Some mods (AE1) break with asm-all 5.0.4, no forge version ever used 5.0.4, only 5.0.3
+            // If any other buggy mods come up, let's enable it for them too.
+            if (parseVersionPart(asmVersion[0]) == 5 &&
+                    parseVersionPart(asmVersion[1]) == 0 &&
+                    parseVersionPart(asmVersion[2]) == 4) {
+                javaArgList.add("-Dmiolibpatcher.asmBackport=true");
+            }
+        }
+    }
+
+    private static boolean isLwjgl2(DependentLibrary[] libraries) {
+        if (libraries == null) return false;
+        for (DependentLibrary library : libraries) {
+            MavenName name = library.name;
+            if (name == null || name.version == null || !"lwjgl".equals(name.module)) continue;
+            if (!"org.lwjgl.lwjgl".equals(name.provider) && !"org.lwjgl".equals(name.provider)) continue;
+            // The first LWJGL core library decides the major version
+            return parseVersionPart(name.version.split("\\.")[0]) == 2;
+        }
+        return false;
+    }
+
+    private static String[] findAsmVersion(DependentLibrary[] libraries) {
+        if (libraries == null) return null;
+        String[] asmVersion = null;
+        for (DependentLibrary library : libraries) {
+            MavenName name = library.name;
+            if (name == null || name.version == null || !"org.ow2.asm".equals(name.provider)) continue;
+            // asm-all takes priority, any other asm artifact is used only if nothing was found yet
+            if ("asm-all".equals(name.module)) {
+                asmVersion = name.version.split("\\.");
+            } else if (asmVersion == null && name.module.startsWith("asm")) {
+                asmVersion = name.version.split("\\.");
+            }
+        }
+        return asmVersion;
+    }
+
+    private static int parseVersionPart(String part) {
+        int value = 0;
+        boolean hasDigit = false;
+        for (int i = 0; i < part.length(); i++) {
+            char c = part.charAt(i);
+            if (c < '0' || c > '9') break;
+            value = value * 10 + (c - '0');
+            hasDigit = true;
+        }
+        return hasDigit ? value : -1;
     }
 
     private static void addNoBlocklistArgs(List<String> javaArgList) {

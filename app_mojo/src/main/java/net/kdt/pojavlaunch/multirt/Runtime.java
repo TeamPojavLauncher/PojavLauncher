@@ -1,4 +1,4 @@
-package git.artdeell.mojo.multirt;
+package net.kdt.pojavlaunch.multirt;
 
 import java.util.Objects;
 

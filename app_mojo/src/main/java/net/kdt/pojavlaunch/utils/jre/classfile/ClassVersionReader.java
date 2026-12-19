@@ -1,4 +1,4 @@
-package git.artdeell.mojo.utils.jre.classfile;
+package net.kdt.pojavlaunch.utils.jre.classfile;
 
 import java.io.DataInputStream;
 import java.io.IOException;

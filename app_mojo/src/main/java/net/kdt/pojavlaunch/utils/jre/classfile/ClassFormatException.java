@@ -1,4 +1,4 @@
-package git.artdeell.mojo.utils.jre.classfile;
+package net.kdt.pojavlaunch.utils.jre.classfile;
 
 public class ClassFormatException extends Exception {
     public ClassFormatException(String s) {

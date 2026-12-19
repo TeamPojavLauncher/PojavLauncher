@@ -1,4 +1,4 @@
-package git.artdeell.mojo.utils;
+package net.kdt.pojavlaunch.utils;
 
 import android.content.*;
 import android.system.*;
@@ -8,13 +8,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.*;
 import java.util.*;
-
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.multirt.Runtime;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.plugins.LibraryPlugin;
-import git.artdeell.mojo.prefs.*;
+import net.kdt.pojavlaunch.*;
+import net.kdt.pojavlaunch.multirt.Runtime;
+import net.kdt.pojavlaunch.plugins.LibraryPlugin;
+import net.kdt.pojavlaunch.prefs.*;
+import net.kdt.pojavlaunch.game.renderer.GameRenderer;
 
 public class JREUtils {
     public static void redirectAndPrintJRELog() {
@@ -88,6 +86,7 @@ public class JREUtils {
 		envMap.put("MOD_ANDROID_RUNTIME", modRuntimeDir.getAbsolutePath());
 
         setupFfmpegEnv(context, envMap);
+
 
         if(LauncherPreferences.PREF_BIG_CORE_AFFINITY) envMap.put("POJAV_BIG_CORE_AFFINITY", "1");
         if(LauncherPreferences.PREF_ALSOFT_FORCE_OPENSL) envMap.put("ALSOFT_DRIVERS", "opensl");

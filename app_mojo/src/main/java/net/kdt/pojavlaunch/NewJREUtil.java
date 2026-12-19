@@ -1,21 +1,21 @@
-package git.artdeell.mojo;
+package net.kdt.pojavlaunch;
 
-import static git.artdeell.mojo.Architecture.archAsString;
+import static net.kdt.pojavlaunch.Architecture.archAsString;
 
 import android.content.res.AssetManager;
 import android.util.Log;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.instances.Instance;
-import git.artdeell.mojo.instances.Instances;
-import git.artdeell.mojo.multirt.MultiRTUtils;
-import git.artdeell.mojo.multirt.Runtime;
-import git.artdeell.mojo.progresskeeper.DownloaderProgressWrapper;
-import git.artdeell.mojo.utils.DownloadUtils;
-import git.artdeell.mojo.utils.MathUtils;
-import git.artdeell.mojo.utils.SignatureCheckUtil;
-import git.artdeell.mojo.utils.jre.RuntimeSelectionException;
+import net.kdt.pojavlaunch.instances.Instance;
+import net.kdt.pojavlaunch.instances.Instances;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.multirt.Runtime;
+import net.kdt.pojavlaunch.progresskeeper.DownloaderProgressWrapper;
+import net.kdt.pojavlaunch.utils.DownloadUtils;
+import net.kdt.pojavlaunch.utils.MathUtils;
+import net.kdt.pojavlaunch.utils.SignatureCheckUtil;
+import net.kdt.pojavlaunch.utils.jre.RuntimeSelectionException;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -24,9 +24,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+import net.kdt.pojavlaunch.R;
+
 public class NewJREUtil {
     private static final String DOWNLOAD_URL = "https://mojolauncher.github.io/jre-download/";
-    
+
     private static String getRemoteRuntimeVersion(InternalRuntime internalRuntime) throws IOException{
         return DownloadUtils.downloadString(DOWNLOAD_URL+internalRuntime.path+"/version");
     }
@@ -61,7 +63,7 @@ public class NewJREUtil {
     }
 
     private static class RuntimeDownloaderVerifier {
-        
+
         private final Map<String, byte[]> mSignatures;
         private final String mRuntimePath;
         private final byte[] mDownloadBuffer = new byte[8192];
@@ -70,6 +72,12 @@ public class NewJREUtil {
         public RuntimeDownloaderVerifier(Map<String, byte[]> signatures, InternalRuntime internalRuntime, SignatureCheckUtil mSignatureCheckUtil) {
             this.mSignatures = signatures;
             this.mRuntimePath = DOWNLOAD_URL + internalRuntime.path + "/";
+            this.mSignatureCheckUtil = mSignatureCheckUtil;
+        }
+
+        public RuntimeDownloaderVerifier(Map<String, byte[]> signatures, String runtimePath, SignatureCheckUtil mSignatureCheckUtil) {
+            this.mSignatures = signatures;
+            this.mRuntimePath = runtimePath;
             this.mSignatureCheckUtil = mSignatureCheckUtil;
         }
 
@@ -123,9 +131,9 @@ public class NewJREUtil {
         } finally {
             ProgressLayout.clearProgress(ProgressLayout.UNPACK_RUNTIME);
             // Those files being deleted are on a "i wish" basis
-            if(universalCache != null && universalCache.isFile()) //noinspection ResultOfMethodCallIgnored
+            if(universalCache != null && universalCache.isFile())
                 universalCache.delete();
-            if(platformCache != null && platformCache.isFile()) //noinspection ResultOfMethodCallIgnored
+            if(platformCache != null && platformCache.isFile())
                 platformCache.delete();
         }
     }
@@ -163,7 +171,6 @@ public class NewJREUtil {
             InternalRuntime internalRuntime = getInternalRuntime(runtime);
             // If it is, check if updates are available from the APK file
             if(internalRuntime != null) {
-                // Not calling showRuntimeFail on failure here because we did, technically, find the compatible runtime
                 checkInternalRuntime(assetManager, internalRuntime);
             }
             return;
@@ -189,9 +196,9 @@ public class NewJREUtil {
 
         // Perform checks on the picked runtime
         if(selected instanceof Runtime) {
+            Runtime selectedRuntime = (Runtime) selected;
             // If it's an already installed runtime, save its name and check if
             // it's actually an internal one (just in case)
-            Runtime selectedRuntime = (Runtime) selected;
             appropriateRuntime = selectedRuntime.name;
             internalRuntime = getInternalRuntime(selectedRuntime);
         } else if (selected instanceof InternalRuntime) {
@@ -204,6 +211,7 @@ public class NewJREUtil {
 
         // If it turns out the selected runtime is actually an internal one, attempt automatic installation or update
         if(internalRuntime != null) {
+            // Not calling showRuntimeFail on failure here because we did, technically, find the compatible runtime
             checkInternalRuntime(assetManager, internalRuntime);
         }
 
@@ -211,18 +219,70 @@ public class NewJREUtil {
         instance.write();
     }
 
-    private enum InternalRuntime {
+    public enum ExternalRuntime {
         JRE_17(17, "Internal-17", "components/jre-new"),
         JRE_21(21, "Internal-21", "components/jre-21"),
         JRE_25(25, "Internal-25", "components/jre-25");
+
         public final int majorVersion;
         public final String name;
         public final String path;
-        InternalRuntime(int majorVersion, String name, String path) {
+        public boolean isDownloading = false;
+
+        ExternalRuntime(int majorVersion, String name, String path) {
             this.majorVersion = majorVersion;
             this.name = name;
             this.path = path;
         }
+
+        public void downloadRuntime(AssetManager assetManager) throws RuntimeSelectionException {
+            tryDownloadExternalRuntime(assetManager, this);
+        }
     }
 
+    private static void tryDownloadExternalRuntime(AssetManager assetManager, ExternalRuntime externalRuntime) throws RuntimeSelectionException {
+        try {
+            String remoteVersion = DownloadUtils.downloadString(DOWNLOAD_URL + externalRuntime.path + "/version");
+            unpackExternalRuntime(assetManager, externalRuntime, remoteVersion);
+        } catch (IOException e) {
+            throw new RuntimeSelectionException(RuntimeSelectionException.RUNTIME_STATE_INSTALLATION_FAILED, externalRuntime.majorVersion);
+        }
+    }
+
+    private static void unpackExternalRuntime(AssetManager assetManager, ExternalRuntime externalRuntime, String versionSignatures) throws RuntimeSelectionException {
+        Map<String, byte[]> signatures = SignatureCheckUtil.decodeSignatureBundle(versionSignatures);
+        String platformBinFile = "bin-"+archAsString(Tools.DEVICE_ARCHITECTURE)+".tar.xz";
+        if(!signatures.containsKey("universal.tar.xz") || !signatures.containsKey(platformBinFile)) {
+            throw new RuntimeSelectionException(RuntimeSelectionException.RUNTIME_STATE_INSTALLATION_FAILED, externalRuntime.majorVersion);
+        }
+
+        File universalCache = null, platformCache = null;
+        try {
+            SignatureCheckUtil signatureCheckUtil = SignatureCheckUtil.create(assetManager);
+            universalCache = File.createTempFile("jre-install-", "-universal", Tools.DIR_CACHE);
+            platformCache = File.createTempFile("jre-install-", "-platform", Tools.DIR_CACHE);
+
+            String runtimePath = DOWNLOAD_URL + externalRuntime.path + "/";
+            RuntimeDownloaderVerifier verifier = new RuntimeDownloaderVerifier(signatures, runtimePath, signatureCheckUtil);
+
+            if (!verifier.downloadAndVerify("universal.tar.xz", universalCache, R.string.downloading_java_runtime_uni) ||
+                    !verifier.downloadAndVerify(platformBinFile, platformCache, R.string.downloading_java_runtime_platform)) {
+                throw new RuntimeSelectionException(RuntimeSelectionException.RUNTIME_STATE_INSTALLATION_FAILED, externalRuntime.majorVersion);
+            }
+
+            try (FileInputStream universal = new FileInputStream(universalCache); FileInputStream platform = new FileInputStream(platformCache)) {
+                MultiRTUtils.installRuntimeNamedBinpack(universal, platform, externalRuntime.name, versionSignatures);
+                MultiRTUtils.postPrepare(externalRuntime.name);
+                MultiRTUtils.forceReread(externalRuntime.name);
+            }
+        } catch (IOException e) {
+            throw new RuntimeSelectionException(RuntimeSelectionException.RUNTIME_STATE_INSTALLATION_FAILED, externalRuntime.majorVersion);
+        } finally {
+            ProgressLayout.clearProgress(ProgressLayout.UNPACK_RUNTIME);
+            if(universalCache != null && universalCache.isFile())
+                universalCache.delete();
+            if(platformCache != null && platformCache.isFile())
+                platformCache.delete();
+        }
+    }
 }

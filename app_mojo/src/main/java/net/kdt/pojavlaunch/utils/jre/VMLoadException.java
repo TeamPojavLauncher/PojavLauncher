@@ -1,10 +1,10 @@
-package git.artdeell.mojo.utils.jre;
+package net.kdt.pojavlaunch.utils.jre;
 
 import android.content.Context;
 
 import androidx.annotation.NonNull;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class VMLoadException extends Exception {
     private final int loadStep;

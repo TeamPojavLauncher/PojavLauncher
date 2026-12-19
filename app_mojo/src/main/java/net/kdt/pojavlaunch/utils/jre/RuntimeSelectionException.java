@@ -1,14 +1,14 @@
-package git.artdeell.mojo.utils.jre;
+package net.kdt.pojavlaunch.utils.jre;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 
-import git.artdeell.mojo.ShowErrorActivity;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutorTask;
+import net.kdt.pojavlaunch.ShowErrorActivity;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutorTask;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class RuntimeSelectionException extends Exception implements ContextExecutorTask {
     // Do not change. Android really hates when this value changes for some reason.

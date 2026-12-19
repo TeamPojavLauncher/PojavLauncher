@@ -1,6 +1,6 @@
-package git.artdeell.mojo.utils.jre;
+package net.kdt.pojavlaunch.utils.jre;
 
-import static git.artdeell.mojo.Tools.NATIVE_LIB_DIR;
+import static net.kdt.pojavlaunch.Tools.NATIVE_LIB_DIR;
 
 import android.content.Context;
 import android.os.Build;
@@ -10,14 +10,14 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import git.artdeell.mojo.Architecture;
-import git.artdeell.mojo.Logger;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.awt.AWTView;
-import git.artdeell.mojo.multirt.MultiRTUtils;
-import git.artdeell.mojo.multirt.Runtime;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.JREUtils;
+import net.kdt.pojavlaunch.Architecture;
+import net.kdt.pojavlaunch.Logger;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.awt.AWTView;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.multirt.Runtime;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.JREUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -108,8 +108,8 @@ public class JavaRunner {
                 "-Duser.country=US",
                 "-Dos.name=Linux",
                 "-Dos.version=Android-" + Build.VERSION.RELEASE,
-                "-Dmojo.path.game=" + Tools.DIR_GAME_NEW,
-                "-Dmojo.path.account=" + Tools.DIR_ACCOUNT_NEW,
+                "-Dpojav.path.minecraft=" + Tools.DIR_GAME_NEW,
+                "-Dpojav.path.private.account=" + Tools.DIR_ACCOUNT_NEW,
                 "-Duser.timezone=" + TimeZone.getDefault().getID(),
 
                 "-Dorg.lwjgl.vulkan.libname=libvulkan.so",
