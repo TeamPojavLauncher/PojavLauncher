@@ -1,11 +1,11 @@
-package git.artdeell.mojo.authenticator;
+package net.kdt.pojavlaunch.authenticator;
 
 import com.google.gson.annotations.SerializedName;
 
-import git.artdeell.mojo.authenticator.impl.ElyByBackgroundLogin;
-import git.artdeell.mojo.authenticator.impl.MicrosoftBackgroundLogin;
+import net.kdt.pojavlaunch.authenticator.impl.ElyByBackgroundLogin;
+import net.kdt.pojavlaunch.authenticator.impl.MicrosoftBackgroundLogin;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public enum AuthType {
     @SerializedName("microsoft")

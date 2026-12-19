@@ -1,4 +1,4 @@
-package git.artdeell.mojo.authenticator.accounts;
+package net.kdt.pojavlaunch.authenticator.accounts;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;

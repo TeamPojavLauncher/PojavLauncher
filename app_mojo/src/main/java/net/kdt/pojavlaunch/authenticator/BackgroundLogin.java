@@ -1,9 +1,9 @@
-package git.artdeell.mojo.authenticator;
+package net.kdt.pojavlaunch.authenticator;
 
 import androidx.annotation.NonNull;
 
-import git.artdeell.mojo.authenticator.listener.LoginListener;
-import git.artdeell.mojo.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.authenticator.listener.LoginListener;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
 
 public interface BackgroundLogin {
     void createAccount(@NonNull LoginListener loginListener, String code);

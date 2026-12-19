@@ -1,6 +1,6 @@
-package git.artdeell.mojo.authenticator.listener;
+package net.kdt.pojavlaunch.authenticator.listener;
 
-import git.artdeell.mojo.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
 
 public interface LoginListener{
     void onLoginDone(Account account);

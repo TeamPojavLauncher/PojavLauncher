@@ -1,6 +1,6 @@
-package git.artdeell.mojo.fragments;
+package net.kdt.pojavlaunch.fragments;
 
-import git.artdeell.mojo.extra.ExtraConstants;
+import net.kdt.pojavlaunch.extra.ExtraConstants;
 
 public class MicrosoftLoginFragment extends OAuthFragment {
     public static final String TAG = "MICROSOFT_LOGIN_FRAGMENT";

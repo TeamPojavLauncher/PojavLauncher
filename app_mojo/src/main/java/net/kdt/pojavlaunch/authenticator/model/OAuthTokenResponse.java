@@ -1,4 +1,4 @@
-package git.artdeell.mojo.authenticator.model;
+package net.kdt.pojavlaunch.authenticator.model;
 
 import com.google.gson.annotations.SerializedName;
 

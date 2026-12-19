@@ -1,13 +1,13 @@
-package git.artdeell.mojo.authenticator.accounts;
+package net.kdt.pojavlaunch.authenticator.accounts;
 
 
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.AuthType;
-import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.utils.JSONUtils;
+import net.kdt.pojavlaunch.*;
+import net.kdt.pojavlaunch.authenticator.AuthType;
+import net.kdt.pojavlaunch.utils.FileUtils;
+import net.kdt.pojavlaunch.utils.JSONUtils;
 
 import java.io.*;
 import java.net.URL;

@@ -1,10 +1,10 @@
-package git.artdeell.mojo.authenticator.impl;
+package net.kdt.pojavlaunch.authenticator.impl;
 
 import android.util.Log;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.model.OAuthTokenResponse;
-import git.artdeell.mojo.utils.PresentableException;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.authenticator.model.OAuthTokenResponse;
+import net.kdt.pojavlaunch.utils.PresentableException;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -15,7 +15,7 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class CommonLoginUtils {
 

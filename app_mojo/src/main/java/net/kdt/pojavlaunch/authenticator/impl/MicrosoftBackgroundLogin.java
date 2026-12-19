@@ -1,6 +1,6 @@
-package git.artdeell.mojo.authenticator.impl;
+package net.kdt.pojavlaunch.authenticator.impl;
 
-import static git.artdeell.mojo.MojoApplication.sExecutorService;
+import static net.kdt.pojavlaunch.PojavApplication.sExecutorService;
 
 import android.util.ArrayMap;
 import android.util.Log;
@@ -9,15 +9,15 @@ import androidx.annotation.NonNull;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.R;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.AuthType;
-import git.artdeell.mojo.authenticator.BackgroundLogin;
-import git.artdeell.mojo.authenticator.accounts.Accounts;
-import git.artdeell.mojo.authenticator.listener.LoginListener;
-import git.artdeell.mojo.authenticator.model.OAuthTokenResponse;
-import git.artdeell.mojo.authenticator.accounts.Account;
-import git.artdeell.mojo.utils.PresentableException;
+import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.authenticator.AuthType;
+import net.kdt.pojavlaunch.authenticator.BackgroundLogin;
+import net.kdt.pojavlaunch.authenticator.accounts.Accounts;
+import net.kdt.pojavlaunch.authenticator.listener.LoginListener;
+import net.kdt.pojavlaunch.authenticator.model.OAuthTokenResponse;
+import net.kdt.pojavlaunch.authenticator.accounts.Account;
+import net.kdt.pojavlaunch.utils.PresentableException;
 
 import org.json.JSONArray;
 import org.json.JSONException;
