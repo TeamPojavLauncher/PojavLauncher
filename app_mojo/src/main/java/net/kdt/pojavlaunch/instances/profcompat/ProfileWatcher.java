@@ -1,12 +1,14 @@
-package git.artdeell.mojo.instances.profcompat;
+package net.kdt.pojavlaunch.instances.profcompat;
 
 import android.content.res.AssetManager;
 
-import git.artdeell.mojo.Tools;
+import net.kdt.pojavlaunch.Tools;
 
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Iterator;
 import java.util.Map;
 
 public class ProfileWatcher {

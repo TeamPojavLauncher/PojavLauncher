@@ -1,4 +1,4 @@
-package git.artdeell.mojo.instances;
+package net.kdt.pojavlaunch.instances;
 
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
@@ -9,9 +9,9 @@ import android.widget.BaseAdapter;
 
 import androidx.core.graphics.ColorUtils;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
-import git.artdeell.mojo.Tools;
+import net.kdt.pojavlaunch.Tools;
 
 import fr.spse.extended_view.ExtendedTextView;
 

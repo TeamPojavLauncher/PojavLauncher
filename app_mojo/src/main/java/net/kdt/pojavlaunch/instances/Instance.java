@@ -1,12 +1,12 @@
-package git.artdeell.mojo.instances;
+package net.kdt.pojavlaunch.instances;
 
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.util.Log;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.JSONUtils;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.JSONUtils;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -28,6 +28,8 @@ public class Instance extends DisplayInstance {
     public String selectedRuntime;
     public String controlLayout;
     public boolean sharedData;
+    /** Per-instance ANGLE switch, independent from the global ANGLE preferences. null means off */
+    public Boolean useAngle;
 
     protected Instance() {
     }
@@ -89,6 +91,15 @@ public class Instance extends DisplayInstance {
     public String getLaunchRenderer() {
         if(Tools.isValidString(renderer)) return renderer;
         return LauncherPreferences.PREF_RENDERER;
+    }
+
+    /**
+     * Whether ANGLE should be used as the OpenGL ES driver for this instance.
+     * Independent from the global ANGLE preferences, off until the instance switch is enabled.
+     * @return true if ANGLE is requested for this instance
+     */
+    public boolean shouldUseAngle() {
+        return useAngle != null && useAngle;
     }
 
     public String getLaunchArgs() {

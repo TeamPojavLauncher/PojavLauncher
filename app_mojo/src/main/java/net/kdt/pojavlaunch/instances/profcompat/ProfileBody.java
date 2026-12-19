@@ -1,4 +1,4 @@
-package git.artdeell.mojo.instances.profcompat;
+package net.kdt.pojavlaunch.instances.profcompat;
 
 public class ProfileBody {
     public String name;

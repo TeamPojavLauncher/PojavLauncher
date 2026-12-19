@@ -1,4 +1,4 @@
-package git.artdeell.mojo.instances;
+package net.kdt.pojavlaunch.instances;
 
 import android.graphics.drawable.Drawable;
 

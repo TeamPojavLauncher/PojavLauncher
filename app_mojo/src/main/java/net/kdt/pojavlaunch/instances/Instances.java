@@ -1,13 +1,13 @@
-package git.artdeell.mojo.instances;
+package net.kdt.pojavlaunch.instances;
 
 import android.util.Log;
 
 import com.google.gson.JsonSyntaxException;
 
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.utils.JSONUtils;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.FileUtils;
+import net.kdt.pojavlaunch.utils.JSONUtils;
 
 import java.io.File;
 import java.io.IOException;

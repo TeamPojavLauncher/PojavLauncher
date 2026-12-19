@@ -1,4 +1,4 @@
-package git.artdeell.mojo.instances;
+package net.kdt.pojavlaunch.instances;
 
 import android.app.Activity;
 import android.content.Context;
@@ -8,20 +8,20 @@ import android.os.Bundle;
 
 import com.kdt.mcgui.ProgressLayout;
 
-import git.artdeell.mojo.awt.AWTActivity;
-import git.artdeell.mojo.LauncherActivity;
-import git.artdeell.mojo.MojoApplication;
-import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.extra.ExtraConstants;
-import git.artdeell.mojo.extra.ExtraCore;
-import git.artdeell.mojo.instances.profcompat.ProfileWatcher;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
-import git.artdeell.mojo.utils.lifecycle.ContextExecutorTask;
-import git.artdeell.mojo.modding.optifine.OFDownloadPageScraper;
-import git.artdeell.mojo.progresskeeper.DownloaderProgressWrapper;
-import git.artdeell.mojo.utils.DownloadUtils;
-import git.artdeell.mojo.utils.JSONUtils;
-import git.artdeell.mojo.utils.NotificationUtils;
+import net.kdt.pojavlaunch.awt.AWTActivity;
+import net.kdt.pojavlaunch.LauncherActivity;
+import net.kdt.pojavlaunch.PojavApplication;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.extra.ExtraConstants;
+import net.kdt.pojavlaunch.extra.ExtraCore;
+import net.kdt.pojavlaunch.instances.profcompat.ProfileWatcher;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.lifecycle.ContextExecutorTask;
+import net.kdt.pojavlaunch.modloaders.OFDownloadPageScraper;
+import net.kdt.pojavlaunch.progresskeeper.DownloaderProgressWrapper;
+import net.kdt.pojavlaunch.utils.DownloadUtils;
+import net.kdt.pojavlaunch.utils.JSONUtils;
+import net.kdt.pojavlaunch.utils.NotificationUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import git.artdeell.mojo.R;
+import net.kdt.pojavlaunch.R;
 
 public class InstanceInstaller implements ContextExecutorTask {
     private static final File sLastInstallInfo = new File(Tools.DIR_CACHE, "last_installer.json");
@@ -114,7 +114,7 @@ public class InstanceInstaller implements ContextExecutorTask {
 
     public void start() {
         ProgressLayout.setProgress(ProgressLayout.INSTANCE_INSTALL, 0);
-        MojoApplication.sExecutorService.execute(()->{
+        PojavApplication.sExecutorService.execute(()->{
             try {
                 threadedStart();
             }catch (Exception e) {
