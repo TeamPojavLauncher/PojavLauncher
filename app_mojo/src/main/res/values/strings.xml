@@ -572,4 +572,7 @@
     <string name="mcl_setting_title_renderer_settings">MobileGlues Renderer Settings</string>
     <string name="mcl_setting_title_renderer_subtitle">MobileGlues renderer specific settings</string>
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
+    <string name="instance_use_angle">Use ANGLE for this instance (might help FPS)</string>
+    <string name="instance_angle_enabled">ANGLE enabled for this instance</string>
+    <string name="instance_angle_disabled">ANGLE disabled for this instance</string>
 </resources>
