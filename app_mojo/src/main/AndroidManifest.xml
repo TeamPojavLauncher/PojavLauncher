@@ -129,6 +129,11 @@
             </intent-filter>
         </provider>
 
+        <service
+            android:name=".mobileglues.MgQueryService"
+            android:exported="false"
+            android:process=":mgquery" />
+
         <service android:name=".services.ProgressService"
             android:foregroundServiceType="dataSync"/>
         <service android:name=".services.GameService" android:process=":game"
