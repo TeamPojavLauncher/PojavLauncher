@@ -279,6 +279,10 @@ class MgDialogHost(private val fragment: Fragment, private val controller: MgCon
         }
         row.addView(
             text("$position.", color = onSurfaceVariant()).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                )
                 setPadding(0, 0, dp(8), 0)
             },
         )
@@ -296,7 +300,12 @@ class MgDialogHost(private val fragment: Fragment, private val controller: MgCon
                 text(
                     context.getString(R.string.md_bench_cost, String.format(Locale.US, "%.2f", relativeCost)),
                     color = onSurfaceVariant(),
-                ),
+                ).apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ).apply { marginStart = dp(8) }
+                },
             )
         }
         return row
