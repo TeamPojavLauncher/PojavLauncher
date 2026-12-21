@@ -240,7 +240,7 @@
     <string name="pedit_java_runtime">জাভা রানটাইম</string>
     <string name="pedit_renderer">রেন্ডারার</string>
     <string name="notif_channel_name">সাধারণ</string>
-    <string name="lazy_service_default_title">PojavLauncher ফোরগ্রাউন্ড সার্ভিস</string>
+    <string name="lazy_service_default_title">Pojav ফোরগ্রাউন্ড সার্ভিস</string>
     <string name="mcl_setting_veroption_installed">ইনস্টলকৃত</string>
     <string name="use_global_default">(গ্লোবাল ডিফল্ট ব্যবহার করুন)</string>
     <string name="default_control">ডিফল্ট কন্ট্রোলম্যাপ</string>

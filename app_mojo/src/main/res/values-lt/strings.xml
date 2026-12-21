@@ -177,7 +177,7 @@
     <string name="pedit_java_runtime">Java Runtime</string>
     <string name="pedit_renderer">Vaizdo generatorius</string>
     <string name="notif_channel_name">Pagrindinis</string>
-    <string name="lazy_service_default_title">PojavLauncher foninis servisas</string>
+    <string name="lazy_service_default_title">Pojav foninis servisas</string>
     <string name="mcl_setting_veroption_installed">Instaliuota</string>
     <string name="notification_terminate">Nutraukti</string>
     <string name="notification_game_runs">Žaidimas bėga!</string>

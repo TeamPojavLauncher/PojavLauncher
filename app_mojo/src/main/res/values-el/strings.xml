@@ -199,7 +199,7 @@
     <string name="pedit_java_runtime">Έκδοση Java</string>
     <string name="pedit_renderer">Απόδοση</string>
     <string name="notif_channel_name">Γενικά</string>
-    <string name="lazy_service_default_title">Υπηρεσία Προσκήνιου PojavLauncher</string>
+    <string name="lazy_service_default_title">Υπηρεσία Προσκήνιου Pojav</string>
     <string name="mcl_setting_veroption_installed">Εγκατεστημένο</string>
     <string name="use_global_default">(Χρήση της γενικής προεπιλογής)</string>
     <string name="default_control">Προεπιλεγμένος χάρτης ελέγχου</string>

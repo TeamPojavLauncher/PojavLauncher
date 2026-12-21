@@ -197,7 +197,7 @@
     <string name="pedit_java_runtime">Java runtime</string>
     <string name="pedit_renderer">Renderer</string>
     <string name="notif_channel_name">Geneal</string>
-    <string name="lazy_service_default_title">PojavLauncher background police</string>
+    <string name="lazy_service_default_title">Pojav background police</string>
     <string name="use_global_default">(Use Base Normal)</string>
     <string name="default_control">Default controlmap</string>
     <string name="progresslayout_tasks_in_progress">%d taskz in progress</string>

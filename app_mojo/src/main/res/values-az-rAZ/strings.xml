@@ -199,7 +199,7 @@
     <string name="pedit_java_runtime">Java Runtime</string>
     <string name="pedit_renderer">Renderer</string>
     <string name="notif_channel_name">Ümumi</string>
-    <string name="lazy_service_default_title">PojavLauncher Önplan Xidməti</string>
+    <string name="lazy_service_default_title">Pojav Önplan Xidməti</string>
     <string name="mcl_setting_veroption_installed">Quraşdırıldı</string>
     <string name="use_global_default">(Qlobal defoltdan istifadə edin)</string>
     <string name="default_control">Defolt controlmap</string>

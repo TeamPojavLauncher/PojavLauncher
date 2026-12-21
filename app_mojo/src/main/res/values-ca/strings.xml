@@ -147,7 +147,7 @@
     <string name="pedit_java_runtime">Runtime de Java</string>
     <string name="pedit_renderer">Renderitzador</string>
     <string name="notif_channel_name">General</string>
-    <string name="lazy_service_default_title">Servei de primer plà del PojavLauncher</string>
+    <string name="lazy_service_default_title">Servei de primer plà del Pojav</string>
     <string name="use_global_default">(Usa el valor global per defecte)</string>
     <string name="default_control">Mapa de control per defecte</string>
     <string name="progresslayout_tasks_in_progress">%d tasques en procés</string>

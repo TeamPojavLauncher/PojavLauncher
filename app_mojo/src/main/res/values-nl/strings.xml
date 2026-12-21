@@ -195,7 +195,7 @@
     <string name="pedit_java_runtime">Java Runtime</string>
     <string name="pedit_renderer">Renderer</string>
     <string name="notif_channel_name">Algemeen</string>
-    <string name="lazy_service_default_title">PojavLauncher voorgrond Service</string>
+    <string name="lazy_service_default_title">Pojav voorgrond Service</string>
     <string name="use_global_default">(Gebruik globale standaardwaarde)</string>
     <string name="default_control">Standaard controlmap</string>
     <string name="progresslayout_tasks_in_progress">%d taken in uitvoering</string>
