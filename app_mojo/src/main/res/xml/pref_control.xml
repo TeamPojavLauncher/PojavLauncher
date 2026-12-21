@@ -2,14 +2,14 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app2="http://schemas.android.com/apk/res-auto">
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+    <git.artdeell.mojo.prefs.BackButtonPreference/>
 
 
     <Preference
         android:title="@string/preference_edit_controls_title"
         android:summary="@string/preference_edit_controls_summary"
         app2:icon="@drawable/ic_px_gamepad">
-        <intent android:targetPackage="@string/application_package" android:targetClass="net.kdt.pojavlaunch.CustomControlsActivity" android:action=".CustomControlsActivity"/>
+        <intent android:targetPackage="@string/application_package" android:targetClass="git.artdeell.mojo.CustomControlsActivity" android:action=".CustomControlsActivity"/>
     </Preference>
 
     <PreferenceCategory
@@ -29,7 +29,7 @@
             android:title="@string/mcl_disable_swap_hand"
             android:icon="@drawable/ic_px_switch_arrows_x"/>
 
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="timeLongPressTrigger"
             android:summary="@string/mcl_setting_subtitle_longpresstrigger"
             android:title="@string/mcl_setting_title_longpresstrigger"
@@ -46,7 +46,7 @@
     <PreferenceCategory
         android:title="@string/preference_category_buttons">
 
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="buttonscale"
             android:title="@string/mcl_setting_title_buttonscale"
             android:summary="@string/mcl_setting_subtitle_buttonscale"
@@ -57,7 +57,7 @@
             app2:seekBarIncrement="@integer/button_scale_seekbar_increment"
             android:icon="@drawable/ic_px_control_size"
             />
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="buttonTransparency"
             android:title="@string/preference_button_transparency"
             android:summary="@string/preference_button_transparency_summary"
@@ -81,7 +81,7 @@
     <PreferenceCategory
         android:title="@string/preference_category_virtual_mouse">
 
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="mousescale"
             android:summary="@string/mcl_setting_subtitle_mousescale"
             android:title="@string/mcl_setting_title_mousescale"
@@ -94,7 +94,7 @@
             android:icon="@drawable/ic_px_pointer_size"
             />
 
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="mousespeed"
             android:summary="@string/mcl_setting_subtitle_mousespeed"
             android:title="@string/mcl_setting_title_mousespeed"
@@ -120,7 +120,7 @@
             android:title="@string/preference_enable_gyro_title"
             android:summary="@string/preference_enable_gyro_description"
             android:icon="@drawable/ic_mat_gyro_enable"/>
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="gyroSensitivity"
             android:title="@string/preference_gyro_sensitivity_title"
             android:summary="@string/preference_gyro_sensitivity_description"
@@ -130,7 +130,7 @@
             app2:seekBarIncrement="@integer/gyro_speed_seekbar_increment"
             app2:showSeekBarValue="true"
             android:icon="@drawable/ic_mat_gyro_sensitivity"/>
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="gyroSampleRate"
             android:title="@string/preference_gyro_sample_rate_title"
             android:summary="@string/preference_gyro_sample_rate_description"
@@ -165,14 +165,14 @@
         <Preference
             android:title="@string/preference_remap_controller_title"
             android:summary="@string/preference_remap_controller_description"
-            android:fragment="net.kdt.pojavlaunch.fragments.GamepadMapperFragment"
+            android:fragment="git.artdeell.mojo.fragments.GamepadMapperFragment"
             android:icon="@drawable/ic_mat_remap_controller"/>
-        <net.kdt.pojavlaunch.prefs.GamepadRemapPreference
+        <git.artdeell.mojo.prefs.GamepadRemapPreference
             android:title="@string/preference_wipe_controller_title"
             android:summary="@string/preference_wipe_controller_description"
             android:icon="@drawable/ic_mat_wipe_controller"
             />
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="gamepad_deadzone_scale"
             android:title="@string/preference_deadzone_scale_title"
             android:summary="@string/preference_deadzone_scale_description"
