@@ -2,7 +2,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app2="http://schemas.android.com/apk/res-auto">
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+    <git.artdeell.mojo.prefs.BackButtonPreference/>
 
     <PreferenceCategory android:title="@string/preference_category_java_tweaks">
         <Preference
@@ -20,7 +20,7 @@
             android:summary="@string/mcl_setting_subtitle_javaargs"
             android:title="@string/mcl_setting_title_javaargs" />
 
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+        <git.artdeell.mojo.prefs.CustomSeekBarPreference
             android:key="allocation"
             android:icon="@drawable/ic_px_ram"
             android:summary="@string/mcl_memory_allocation_subtitle"
