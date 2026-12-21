@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
@@ -26,6 +27,8 @@ import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.game.renderer.RendererCache;
+import git.artdeell.mojo.game.renderer.extra.GLESProvider;
+import git.artdeell.mojo.utils.plugins.LibraryPlugin;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.multirt.MultiRTUtils;
@@ -44,6 +47,8 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     public static final String TAG = "InstanceEditorFragment";
 
     private Instance mInstance;
+    private SwitchCompat mUseAngleSwitch;
+    private View mUseAngleRow;
     private String mSelectedControlLayout;
     private Button mSaveButton, mDeleteButton, mControlSelectButton, mVersionSelectButton;
     private Spinner mDefaultRuntime, mDefaultRenderer;
@@ -117,6 +122,8 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
             mSharedDataCheckbox.setText(text);
         });
 
+        view.findViewById(R.id.vprof_editor_instance_angle_label).setOnClickListener(v -> mUseAngleSwitch.toggle());
+
         Instance selectedInstance = Instances.loadSelectedInstance();
         Context context = view.getContext();
         if(selectedInstance == null) {
@@ -175,6 +182,22 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mDefaultName.setText(nullToEmpty(instance.name));
         mDefaultControl.setText(mSelectedControlLayout == null ? nullToEmpty(instance.controlLayout) : mSelectedControlLayout);
         mSharedDataCheckbox.setChecked(instance.sharedData);
+
+        // Show the ANGLE switch only if ANGLE can actually be used (plugin installed).
+        // It is independent from the global ANGLE setting and starts out disabled.
+        boolean angleAvailable = new GLESProvider.ExternalAngleProvider(
+                LibraryPlugin.discoverPlugin(context, LibraryPlugin.ID_ANGLE_PLUGIN)).supported();
+        mUseAngleRow.setVisibility(angleAvailable ? View.VISIBLE : View.GONE);
+        // The listener is attached after the initial state is set, so loading the values does not store an override
+        mUseAngleSwitch.setOnCheckedChangeListener(null);
+        mUseAngleSwitch.setChecked(instance.shouldUseAngle());
+        mUseAngleSwitch.setOnCheckedChangeListener((button, checked) -> onAngleToggled(button.getContext(), checked));
+    }
+
+    private void onAngleToggled(Context context, boolean checked) {
+        mInstance.useAngle = checked;
+        int message = checked ? R.string.instance_angle_enabled : R.string.instance_angle_disabled;
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
     }
 
     private void bindViews(@NonNull View view){
@@ -182,6 +205,8 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mDefaultRuntime = view.findViewById(R.id.vprof_editor_spinner_runtime);
         mDefaultRenderer = view.findViewById(R.id.vprof_editor_instance_renderer);
         mDefaultVersion = view.findViewById(R.id.vprof_editor_version_spinner);
+        mUseAngleRow = view.findViewById(R.id.vprof_editor_instance_angle_row);
+        mUseAngleSwitch = view.findViewById(R.id.vprof_editor_instance_angle);
 
         mDefaultName = view.findViewById(R.id.vprof_editor_instance_name);
         mDefaultJvmArgument = view.findViewById(R.id.vprof_editor_jre_args);
