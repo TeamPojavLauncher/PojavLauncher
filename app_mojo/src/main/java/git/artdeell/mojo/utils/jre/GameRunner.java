@@ -390,6 +390,17 @@ public class GameRunner {
         javaArgList.add("-javaagent:"+Tools.DIR_DATA+"/authlib-injector/authlib-injector.jar="+injectorUrl);
     }
 
+    public static boolean hasVkMod(File gameDir) {
+        File modsDir = new File(gameDir, "mods");
+        File[] mods = modsDir.listFiles(file -> file.isFile() && file.getName().endsWith(".jar"));
+        if(mods == null) return false;
+        for(File file : mods) {
+            String name = file.getName().toLowerCase();
+            if(name.contains("vulkan")) return true;
+        }
+        return false;
+    }
+
     private static void addMioLibPatcherArgs(List<String> javaArgList, boolean usesLwjgl2, String[] asmVersion) {
         // Adds/changes methods for compatibility
         // FIXME: May fail if not the first agent

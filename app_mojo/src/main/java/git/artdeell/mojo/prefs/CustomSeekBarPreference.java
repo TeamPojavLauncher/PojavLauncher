@@ -17,6 +17,8 @@ import git.artdeell.mojo.R;
 
 public class CustomSeekBarPreference extends SeekBarPreference {
 
+    private Runnable mRowClickListener;
+
     /** The suffix displayed */
     private String mSuffix = "";
     /** Custom minimum value to provide the same behavior as the usual setMin */
@@ -60,6 +62,13 @@ public class CustomSeekBarPreference extends SeekBarPreference {
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder view) {
         super.onBindViewHolder(view);
+        // The row isn't selectable so that the slider works, make it clickable again if wanted
+        if (mRowClickListener != null) {
+            view.itemView.setClickable(true);
+            view.itemView.setOnClickListener(row -> {
+                if (isEnabled()) mRowClickListener.run();
+            });
+        }
         TextView titleTextView = (TextView) view.findViewById(android.R.id.title);
         titleTextView.setTextColor(Color.WHITE);
 
@@ -127,5 +136,11 @@ public class CustomSeekBarPreference extends SeekBarPreference {
         if(!mTextView.getText().toString().endsWith(mSuffix)){
             mTextView.setText(String.format("%s%s", mTextView.getText(), mSuffix));
         }
+    }
+
+    /** Sets what a tap on the row (not on the slider) does */
+    public void setOnRowClickListener(Runnable listener) {
+        mRowClickListener = listener;
+        notifyChanged();
     }
 }

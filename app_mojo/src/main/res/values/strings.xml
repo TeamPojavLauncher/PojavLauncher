@@ -580,4 +580,15 @@
     <string name="instance_use_angle">Use ANGLE for this instance (might help FPS)</string>
     <string name="instance_angle_enabled">ANGLE enabled for this instance</string>
     <string name="instance_angle_disabled">ANGLE disabled for this instance</string>
+    <string name="vk_mod_title">Vulkan Mod Detected</string>
+    <string name="vk_mod_message">It appears you are using VulkanMod. This is unsupported and may lead to crashes, as most devices have poor Vulkan drivers. You will be on your own. We will not provide any help if you encounter any crashes. Please do not report any bugs to the mod\'s community.</string>
+    <string name="continue_button">Continue</string>
+    <string name="replaymod_ffmpeg_title">FFmpeg plugin needed</string>
+    <string name="replaymod_ffmpeg_message">Replay Mod is installed on this instance. It needs the FFmpeg plugin to render videos.</string>
+    <string name="replaymod_ffmpeg_download">Download</string>
+    <string name="replaymod_ffmpeg_play_anyway">Play anyway</string>
+    <string name="mcl_memory_allocation_tap_hint">Tap to type a value</string>
+    <string name="mcl_memory_allocation_dialog_hint">Memory (MB)</string>
+    <string name="mcl_memory_allocation_dialog_free">Free RAM right now: %1$d MB</string>
+    <string name="mcl_memory_allocation_dialog_error">Enter a value between %1$d and %2$d MB</string>
 </resources>

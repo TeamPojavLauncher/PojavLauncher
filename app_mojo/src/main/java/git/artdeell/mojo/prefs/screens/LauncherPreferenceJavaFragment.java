@@ -1,5 +1,6 @@
 package git.artdeell.mojo.prefs.screens;
 
+import git.artdeell.mojo.prefs.RamInputDialog;
 import static git.artdeell.mojo.Architecture.is32BitsDevice;
 import static git.artdeell.mojo.Tools.getTotalDeviceMemory;
 
@@ -41,6 +42,14 @@ public class LauncherPreferenceJavaFragment extends LauncherPreferenceFragment {
         memorySeekbar.setMaxKeepIncrement(maxRAM);
         memorySeekbar.setValue(ramAllocation);
         memorySeekbar.setSuffix(" MB");
+
+        // Tapping the row lets the user type the amount of RAM instead of using the slider
+        final int finalMaxRAM = maxRAM;
+        memorySeekbar.setSummary(getString(R.string.mcl_memory_allocation_subtitle) + "\n"
+                + getString(R.string.mcl_memory_allocation_tap_hint));
+        memorySeekbar.setOnRowClickListener(() ->
+                RamInputDialog.show(requireContext(), memorySeekbar.getValue(),
+                        memorySeekbar.getMin(), finalMaxRAM, memorySeekbar::setValue));
 
         EditTextPreference editJVMArgs = findPreference("javaArgs");
         if (editJVMArgs != null) {

@@ -1,5 +1,7 @@
 package git.artdeell.mojo;
 
+import git.artdeell.mojo.utils.ReplayModCheck;
+import git.artdeell.mojo.utils.jre.GameRunner;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
 import android.app.NotificationManager;
@@ -124,6 +126,41 @@ public class LauncherActivity extends BaseActivity {
             ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true);
             return false;
         }
+        if(GameRunner.hasVkMod(selectedInstance.getGameDirectory())) showVulkanModDialog(selectedInstance);
+        else checkReplayModAndStart(selectedInstance);
+        return false;
+    };
+
+    private void showVulkanModDialog(Instance instance) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.vk_mod_title)
+                .setMessage(R.string.vk_mod_message)
+                .setPositiveButton(R.string.continue_button, (dialog, which) -> {
+                    if(ProgressLayout.ensureNoOngoingTasks(this)) checkReplayModAndStart(instance);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void checkReplayModAndStart(Instance instance) {
+        if(ReplayModCheck.isFfmpegMissing(this, instance)) showFfmpegMissingDialog(instance);
+        else startGameDownload(instance);
+    }
+
+    private void showFfmpegMissingDialog(Instance instance) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.replaymod_ffmpeg_title)
+                .setMessage(R.string.replaymod_ffmpeg_message)
+                .setPositiveButton(R.string.replaymod_ffmpeg_download,
+                        (dialog, which) -> Tools.openURL(this, ReplayModCheck.FFMPEG_DOWNLOAD_URL))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.replaymod_ffmpeg_play_anyway, (dialog, which) -> {
+                    if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
+                })
+                .show();
+    }
+
+    private void startGameDownload(Instance selectedInstance) {
         String normalizedVersionId = MoJsonExtras.normalizeVersionId(selectedInstance.versionId);
         JVersionList.Version mcVersion = MoJsonExtras.getListedVersion(normalizedVersionId);
         new MoJsonDownloader().start(
@@ -132,8 +169,7 @@ public class LauncherActivity extends BaseActivity {
                 normalizedVersionId,
                 new ContextAwareDoneListener(this, normalizedVersionId)
         );
-        return false;
-    };
+    }
 
     private final TaskCountListener mDoubleLaunchPreventionListener = taskCount -> {
         // Hide the notification that starts the game if there are tasks executing.
