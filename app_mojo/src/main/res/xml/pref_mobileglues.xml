@@ -4,7 +4,10 @@
 
     <git.artdeell.mojo.prefs.BackButtonPreference />
 
-    <PreferenceCategory android:title="@string/settings_group_render">
+    <PreferenceCategory
+        android:title="@string/mcl_setting_title_renderer_settings"
+        android:icon="@drawable/ic_mg_renderer"
+        app:iconSpaceReserved="false">
         <androidx.preference.ListPreference
             android:key="mg_angle"
             android:title="@string/option_angle"
