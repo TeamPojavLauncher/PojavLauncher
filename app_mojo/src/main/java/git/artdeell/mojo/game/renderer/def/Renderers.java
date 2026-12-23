@@ -9,5 +9,9 @@ public final class Renderers {
     public static final String MESA_RENDERER_EXT = "mesa_desktop_ext";
     public static final String LEGACYZINK_RENDERER = "vulkan_legacyzink";
     public static final String MOBILEGLUES_RENDERER = "opengles_mobileglues";
+    public static final String MOBILEGL_GLES_RENDERER = "opengles_mobilegl_gles";
+    public static final String MOBILEGL_VK_RENDERER = "opengles_mobilegl_vk";
+    public static final String MOBILEGL_GLES_PLAIN_RENDERER = "opengles_mobilegl_gles_plain";
+    public static final String MOBILEGL_VK_PLAIN_RENDERER = "opengles_mobilegl_vk_plain";
     public static final String SFPEW_RENDERER = "opengles_sfpew";
 }

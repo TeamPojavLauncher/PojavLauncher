@@ -6,6 +6,10 @@ import static git.artdeell.mojo.game.renderer.def.Renderers.LEGACYZINK_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.LTW_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER_EXT;
+import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_GLES_PLAIN_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_GLES_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_PLAIN_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGLUES_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.SFPEW_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.ZINK_RENDERER;
@@ -19,6 +23,7 @@ import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.MobileGLRenderSpec;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
@@ -78,6 +83,10 @@ public class GameRenderer {
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
             case MOBILEGLUES_RENDERER: return new GLESRenderSpec.MgRenderSpec();
+            case MOBILEGL_GLES_RENDERER: return new MobileGLRenderSpec.DirectGLES(true);
+            case MOBILEGL_GLES_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectGLES(false);
+            case MOBILEGL_VK_RENDERER: return new MobileGLRenderSpec.DirectVulkan(true);
+            case MOBILEGL_VK_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectVulkan(false);
             case SFPEW_RENDERER: return new GLESRenderSpec.SFPEWRenderSpec();
             default:
                 Log.e(TAG, "Unknown renderer " + renderer);
