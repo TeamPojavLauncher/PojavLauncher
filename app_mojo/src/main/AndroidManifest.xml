@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- MobileGL needs API 26. MobileGLRenderSpec hides it on older devices. -->
-    <uses-sdk tools:overrideLibrary="top.mobilegl.mobilegl" />
+    <uses-sdk tools:overrideLibrary="com.maxjubayeryt.mobilegl_aar" />
 
     <uses-feature android:glEsVersion="0x00020000" />
     <uses-feature
