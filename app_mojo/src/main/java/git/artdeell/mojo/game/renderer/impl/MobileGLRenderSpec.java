@@ -13,25 +13,17 @@ import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.utils.JREUtils;
-import git.artdeell.mojo.utils.jre.GameRunner;
 import git.artdeell.mojoexec.MojoExec;
 
 import java.io.File;
 import java.util.Map;
 
 /**
- * MobileGL, either on its own or running below SFPEW
+ * MobileGL on its own
  */
 public abstract class MobileGLRenderSpec implements RenderSpec {
     private static final String TAG = "MobileGLRenderSpec";
     private static final String MOBILEGL = "libMobileGL.so";
-    private static final String SFPEW = "libSimpleFPEWrapper.so";
-
-    protected final boolean withSfpew;
-
-    protected MobileGLRenderSpec(boolean withSfpew) {
-        this.withSfpew = withSfpew;
-    }
 
     protected abstract String backendType();
 
@@ -41,22 +33,14 @@ public abstract class MobileGLRenderSpec implements RenderSpec {
                 && new File(Tools.NATIVE_LIB_DIR, MOBILEGL).exists();
     }
 
-    // Angelica is an FPE emulator itself, so SFPEW must stay out of its way
-    private boolean useSfpew() {
-        if (!withSfpew) return false;
-        Instance instance = Instances.loadSelectedInstance();
-        return instance == null || !GameRunner.hasAngelica(instance.getGameDirectory());
-    }
-
     public String library() {
-        return useSfpew() ? SFPEW : MOBILEGL;
+        return MOBILEGL;
     }
 
     public void setupEnvironment(Context context, Map<String, String> envMap) {
         envMap.put("MOBILEGL_BACKEND_TYPE", backendType());
         envMap.put("POJAVEXEC_EGL", MOBILEGL);
         envMap.put("LIBGL_ES", "3");
-        if (useSfpew()) envMap.put("SFPEW_EGL", MOBILEGL);
         if (LauncherPreferences.PREF_DUMP_SHADERS) envMap.put("LIBGL_VGPU_DUMP", "1");
         envMap.put("force_glsl_extensions_warn", "true");
         envMap.put("allow_higher_compat_version", "true");
@@ -68,26 +52,18 @@ public abstract class MobileGLRenderSpec implements RenderSpec {
         return MojoExec.prepareEgl(library(), false, true, 3);
     }
 
-    public boolean usesSfpew() {
-        return withSfpew;
-    }
-
     public static class DirectGLES extends MobileGLRenderSpec {
-        public DirectGLES(boolean withSfpew) {
-            super(withSfpew);
-        }
         protected String backendType() {
             return "DirectGLES";
         }
         public String name() {
-            return withSfpew ? "SFPEW/MobileGL-ES" : "MobileGL-ES";
+            return "MobileGL-ES";
         }
         public int displayName() {
-            return withSfpew ? R.string.mcl_setting_renderer_mobilegl_gles
-                    : R.string.mcl_setting_renderer_mobilegl_gles_plain;
+            return R.string.mcl_setting_renderer_mobilegl_gles_plain;
         }
         public String tag() {
-            return withSfpew ? Renderers.MOBILEGL_GLES_RENDERER : Renderers.MOBILEGL_GLES_PLAIN_RENDERER;
+            return Renderers.MOBILEGL_GLES_PLAIN_RENDERER;
         }
         @Override
         public void setupEnvironment(Context context, Map<String, String> envMap) {
@@ -113,21 +89,17 @@ public abstract class MobileGLRenderSpec implements RenderSpec {
     }
 
     public static class DirectVulkan extends MobileGLRenderSpec {
-        public DirectVulkan(boolean withSfpew) {
-            super(withSfpew);
-        }
         protected String backendType() {
             return "DirectVulkan";
         }
         public String name() {
-            return withSfpew ? "SFPEW/MobileGL-VK" : "MobileGL-VK";
+            return "MobileGL-VK";
         }
         public int displayName() {
-            return withSfpew ? R.string.mcl_setting_renderer_mobilegl_vk
-                    : R.string.mcl_setting_renderer_mobilegl_vk_plain;
+            return R.string.mcl_setting_renderer_mobilegl_vk_plain;
         }
         public String tag() {
-            return withSfpew ? Renderers.MOBILEGL_VK_RENDERER : Renderers.MOBILEGL_VK_PLAIN_RENDERER;
+            return Renderers.MOBILEGL_VK_PLAIN_RENDERER;
         }
     }
 }

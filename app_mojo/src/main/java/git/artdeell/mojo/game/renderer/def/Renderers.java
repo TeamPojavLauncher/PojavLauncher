@@ -14,4 +14,5 @@ public final class Renderers {
     public static final String MOBILEGL_GLES_PLAIN_RENDERER = "opengles_mobilegl_gles_plain";
     public static final String MOBILEGL_VK_PLAIN_RENDERER = "opengles_mobilegl_vk_plain";
     public static final String SFPEW_RENDERER = "opengles_sfpew";
+    public static final String NGGL4ES_RENDERER = "opengles_nggl4es";
 }

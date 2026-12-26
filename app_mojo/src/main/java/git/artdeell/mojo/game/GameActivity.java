@@ -48,8 +48,7 @@ import git.artdeell.mojo.BaseActivity;
 import git.artdeell.mojo.CallbackBridge;
 import git.artdeell.mojo.game.renderer.GameRenderer;
 import git.artdeell.mojo.game.renderer.RenderSpec;
-import git.artdeell.mojo.game.renderer.impl.MGRenderSpec;
-import git.artdeell.mojo.game.renderer.impl.MobileGLRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.SFPEWRenderSpec;
 import git.artdeell.mojo.utils.GpuUtils;
 import git.artdeell.mojo.utils.KeycodeUtils;
 import git.artdeell.mojo.Logger;
@@ -420,8 +419,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         // Show Angelica + SFPEW notice
         RenderSpec renderer = mGameRenderer.getCurrentRenderer();
         File gamedir = instance.getGameDirectory();
-        if (GameRunner.hasAngelica(gamedir) && (renderer instanceof MGRenderSpec.SFPEWRenderSpec
-                || renderer instanceof MobileGLRenderSpec && ((MobileGLRenderSpec) renderer).usesSfpew())) {
+        if (GameRunner.hasAngelica(gamedir) && renderer instanceof SFPEWRenderSpec) {
             Toast.makeText(this, R.string.angelica_found_sfpew_notice, Toast.LENGTH_LONG).show();
         }
 

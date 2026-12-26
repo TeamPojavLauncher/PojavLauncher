@@ -12,6 +12,7 @@ import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_PLAIN_RE
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGLUES_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.SFPEW_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.NGGL4ES_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.ZINK_RENDERER;
 
 import android.content.Context;
@@ -23,8 +24,10 @@ import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MGRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.SFPEWRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MobileGLRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.NGGL4ESRenderSpec;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
@@ -84,11 +87,12 @@ public class GameRenderer {
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
             case MOBILEGLUES_RENDERER: return new MGRenderSpec();
-            case MOBILEGL_GLES_RENDERER: return new MobileGLRenderSpec.DirectGLES(true);
-            case MOBILEGL_GLES_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectGLES(false);
-            case MOBILEGL_VK_RENDERER: return new MobileGLRenderSpec.DirectVulkan(true);
-            case MOBILEGL_VK_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectVulkan(false);
-            case SFPEW_RENDERER: return new MGRenderSpec.SFPEWRenderSpec();
+            case MOBILEGL_GLES_RENDERER: return SFPEWRenderSpec.overMobileGLES();
+            case MOBILEGL_GLES_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectGLES();
+            case MOBILEGL_VK_RENDERER: return SFPEWRenderSpec.overMobileGLVulkan();
+            case MOBILEGL_VK_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectVulkan();
+            case SFPEW_RENDERER: return SFPEWRenderSpec.overMobileGlues();
+            case NGGL4ES_RENDERER: return new NGGL4ESRenderSpec();
             default:
                 Log.e(TAG, "Unknown renderer " + renderer);
                 return null;

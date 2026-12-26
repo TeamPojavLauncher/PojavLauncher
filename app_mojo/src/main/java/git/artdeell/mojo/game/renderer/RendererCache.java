@@ -12,6 +12,7 @@ import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_PLAIN_RE
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_VK_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGLUES_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.SFPEW_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.NGGL4ES_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.ZINK_RENDERER;
 
 import android.content.Context;
@@ -46,7 +47,7 @@ public class RendererCache {
         Resources resources = context.getResources();
         // This is the list that controls em all!
         String[] renderers = {
-                GL4ES_RENDERER, ZINK_RENDERER, LTW_RENDERER, MOBILEGLUES_RENDERER, MOBILEGL_GLES_PLAIN_RENDERER, MOBILEGL_VK_PLAIN_RENDERER, MOBILEGL_GLES_RENDERER, MOBILEGL_VK_RENDERER, SFPEW_RENDERER, FREEDRENO_RENDERER, MESA_RENDERER, MESA_RENDERER_EXT, LEGACYZINK_RENDERER
+                GL4ES_RENDERER, ZINK_RENDERER, LTW_RENDERER, MOBILEGLUES_RENDERER, MOBILEGL_GLES_PLAIN_RENDERER, MOBILEGL_VK_PLAIN_RENDERER, MOBILEGL_GLES_RENDERER, MOBILEGL_VK_RENDERER, SFPEW_RENDERER, NGGL4ES_RENDERER, FREEDRENO_RENDERER, MESA_RENDERER, MESA_RENDERER_EXT, LEGACYZINK_RENDERER
         };
         ArrayList<String> rendererIds = new ArrayList<>(renderers.length);
         ArrayList<String> rendererNames = new ArrayList<>(rendererIds);
