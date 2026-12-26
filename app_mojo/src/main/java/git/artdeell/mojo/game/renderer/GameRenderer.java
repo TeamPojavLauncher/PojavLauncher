@@ -22,6 +22,7 @@ import android.util.Log;
 import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.MGRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MobileGLRenderSpec;
 import git.artdeell.mojo.prefs.LauncherPreferences;
@@ -82,12 +83,12 @@ public class GameRenderer {
             case MESA_RENDERER: return new MesaRenderSpec();
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
-            case MOBILEGLUES_RENDERER: return new GLESRenderSpec.MgRenderSpec();
+            case MOBILEGLUES_RENDERER: return new MGRenderSpec();
             case MOBILEGL_GLES_RENDERER: return new MobileGLRenderSpec.DirectGLES(true);
             case MOBILEGL_GLES_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectGLES(false);
             case MOBILEGL_VK_RENDERER: return new MobileGLRenderSpec.DirectVulkan(true);
             case MOBILEGL_VK_PLAIN_RENDERER: return new MobileGLRenderSpec.DirectVulkan(false);
-            case SFPEW_RENDERER: return new GLESRenderSpec.SFPEWRenderSpec();
+            case SFPEW_RENDERER: return new MGRenderSpec.SFPEWRenderSpec();
             default:
                 Log.e(TAG, "Unknown renderer " + renderer);
                 return null;

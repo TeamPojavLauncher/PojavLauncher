@@ -320,6 +320,8 @@ public class GameRunner {
         Map<String, String> versionEnvMap = versionInfo.environment;
 
         // TODO: this should be decoupled from GameRunner completely
+        // GLESRenderSpec only reads PREF_USE_ANGLE, so apply the instance switch here (:game process only)
+        LauncherPreferences.PREF_USE_ANGLE = instance.shouldUseAngle();
         gameRenderer.setupEnvironment(activity);
         JREUtils.setGameEnvironment(activity, versionEnvMap);
         JREUtils.chdir(instance.getGameDirectory().getAbsolutePath());
