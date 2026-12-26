@@ -146,6 +146,10 @@
         </service>
     </application>
     <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <package android:name="git.mojo.ffmpeg"/>
         <package android:name="net.kdt.pojavlaunch.ffmpeg"/>
         <package android:name="git.mojo.angle"/>

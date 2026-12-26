@@ -31,6 +31,17 @@ public interface RenderSpec {
     int displayName();
 
     /**
+     * Display name shown in the renderer list. Plugins override this to provide a runtime name
+     * instead of a resource id.
+     *
+     * @param context application context
+     * @return display name
+     */
+    default String getDisplayName(Context context) {
+        return context.getString(displayName());
+    }
+
+    /**
      * Renderer tag
      *
      * @return tag
@@ -43,6 +54,14 @@ public interface RenderSpec {
      * @return library name or path
      */
     String library();
+
+    /**
+     * @return the library LWJGL loads the OpenGL functions from. libGLMojo.so stands for the
+     * library given to MojoExec in {@link #setupRenderer()}
+     */
+    default String openGlLibrary() {
+        return "libGLMojo.so";
+    }
 
     /**
      * Optional library path if the renderer is linked with libs outside of the launcher native directory

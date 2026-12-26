@@ -596,4 +596,11 @@
     <string name="mcl_memory_allocation_dialog_hint">Memory (MB)</string>
     <string name="mcl_memory_allocation_dialog_free">Free RAM right now: %1$d MB</string>
     <string name="mcl_memory_allocation_dialog_error">Enter a value between %1$d and %2$d MB</string>
+    <string name="mcl_setting_renderer_plugin">Renderer plugin</string>
+    <string name="mcl_setting_renderer_plugin_v2">Renderer plugin (V2)</string>
+    <string name="mcl_setting_renderer_from_plugins">Plugin: %1$s</string>
+    <string name="mcl_setting_renderer_plugin_configure">Configure renderer plugin</string>
+    <string name="mcl_setting_renderer_plugin_selected">Selected: %s</string>
+    <string name="mcl_setting_renderer_plugin_reset">Reset</string>
+    <string name="mcl_setting_renderer_plugin_close">Close</string>
 </resources>

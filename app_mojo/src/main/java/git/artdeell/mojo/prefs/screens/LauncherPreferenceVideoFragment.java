@@ -1,6 +1,10 @@
 package git.artdeell.mojo.prefs.screens;
 
 import android.app.Activity;
+import git.artdeell.mojo.utils.plugins.RendererV2Plugin;
+import git.artdeell.mojo.utils.plugins.PluginManager;
+import git.artdeell.mojo.fragments.V2PluginConfigDialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -79,6 +83,14 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         rendererListPreference.setEntryValues(list.rendererIds.toArray(new String[0]));
 
 
+        Preference configurePlugin = requirePreference("configureRendererPlugin");
+        configurePlugin.setOnPreferenceClickListener(pref -> {
+            RendererV2Plugin plugin = findSelectedV2Plugin();
+            if(plugin != null) V2PluginConfigDialog.show(requireContext(), plugin);
+            return true;
+        });
+
+
         Preference drivers = requirePreference("manageDrivers");
         drivers.setOnPreferenceClickListener(pref -> {
             openDriverDialog();
@@ -116,6 +128,41 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         requirePreference("renderer_settings", Preference.class)
                 .setVisible("opengles_mobileglues".equals(currentRenderer));
         updateDriversPref();
+        updateRendererPluginConfigurePref();
+    }
+
+    /**
+     * The plugin selected in the renderer list, or null when a built-in renderer is
+     * selected. Returns null on refresh races, the caller shows nothing then.
+     */
+    @androidx.annotation.Nullable
+    private RendererV2Plugin findSelectedV2Plugin() {
+        String renderer = LauncherPreferences.PREF_RENDERER;
+        if(renderer == null || !renderer.startsWith(PluginManager.RENDERER_TAG_PREFIX)) return null;
+        Context context = getContext();
+        if(context == null) return null;
+        return PluginManager.findRendererV2Plugin(context,
+                renderer.substring(PluginManager.RENDERER_TAG_PREFIX.length()));
+    }
+
+    private void updateRendererPluginConfigurePref(){
+        Preference preference = requirePreference("configureRendererPlugin");
+        RendererV2Plugin plugin = findSelectedV2Plugin();
+        boolean hasConfigurableEnv = false;
+        if(plugin != null) {
+            for(RendererV2Plugin.Env env : plugin.env) {
+                if(!(env instanceof RendererV2Plugin.NormalEnv)) {
+                    hasConfigurableEnv = true;
+                    break;
+                }
+            }
+        }
+        if(plugin == null || !hasConfigurableEnv) {
+            preference.setVisible(false);
+            return;
+        }
+        preference.setSummary(plugin.displayName);
+        preference.setVisible(true);
     }
 
     private void openDriverDialog(){
