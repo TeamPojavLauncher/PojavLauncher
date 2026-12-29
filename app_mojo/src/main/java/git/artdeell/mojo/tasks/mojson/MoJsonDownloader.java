@@ -68,6 +68,7 @@ public class MoJsonDownloader extends Downloader {
     private SubstitutionMap mSubstitutionMap;
     private File mSourceJarFile; // The source client JAR picked during the inheritance process
     private File mTargetJarFile; // The destination client JAR to which the source will be copied to.
+    private boolean mSkipDownloads; // When true, nothing is downloaded and every needed file must already exist
 
     public MoJsonDownloader() {
         super(ProgressLayout.DOWNLOAD_GAME);
@@ -91,6 +92,18 @@ public class MoJsonDownloader extends Downloader {
     public void start(@Nullable AssetManager assetManager, @Nullable JVersionList.Version version,
                       @NonNull String realVersion, // this was there for a reason
                       @NonNull MoJsonExtras.DoneListener listener) {
+        start(assetManager, version, realVersion, false, listener);
+    }
+
+    /**
+     * Same as {@link #start(AssetManager, JVersionList.Version, String, MoJsonExtras.DoneListener)}.
+     * @param skipDownloads when true, nothing is downloaded: every file the version needs must already be on disk,
+     *                      otherwise the start fails with a message
+     */
+    public void start(@Nullable AssetManager assetManager, @Nullable JVersionList.Version version,
+                      @NonNull String realVersion, boolean skipDownloads,
+                      @NonNull MoJsonExtras.DoneListener listener) {
+        mSkipDownloads = skipDownloads;
         sExecutorService.execute(() -> {
             try {
                 downloadGame(assetManager, version, realVersion);
@@ -142,7 +155,7 @@ public class MoJsonDownloader extends Downloader {
             mAllLibraries.clear();
             mClassPath.add(mTargetJarFile);
 
-            runDownloads(mScheduledDownloadTasks);
+            if(!mSkipDownloads) runDownloads(mScheduledDownloadTasks);
 
         } catch (VerificationException e) {
             throw new PresentableException(e, R.string.mjdl_download_error_title, R.string.mjdl_download_error_subtitle_2);
@@ -249,6 +262,10 @@ public class MoJsonDownloader extends Downloader {
 
     private File downloadGameJson(JVersionList.Version verInfo) throws IOException, PresentableException, MirrorTamperedException {
         File targetFile = createGameJsonPath(verInfo.id);
+        if(mSkipDownloads) {
+            requireLocalFile(targetFile);
+            return targetFile;
+        }
         if(verInfo.sha1 == null && targetFile.canRead() && targetFile.isFile())
             return targetFile;
         checkedCreateParentDirectory(targetFile);
@@ -269,6 +286,10 @@ public class MoJsonDownloader extends Downloader {
         JVersionList.AssetIndex assetIndex = verInfo.assetIndex;
         if(assetIndex == null || verInfo.assets == null) return null;
         File targetFile = new File(Tools.ASSETS_PATH, "indexes"+ File.separator + verInfo.assets + ".json");
+        if(mSkipDownloads) {
+            requireLocalFile(targetFile);
+            return checkedParseJson(targetFile, JAssets.class);
+        }
         checkedCreateParentDirectory(targetFile);
         DownloadUtils.ensureSha1(targetFile, assetIndex.sha1, ()-> {
             ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_GAME, 0,
@@ -336,8 +357,20 @@ public class MoJsonDownloader extends Downloader {
         scheduleDownload(targetFile, true, downloadClass, url, sha1, size);
     }
 
+    /** With downloads disabled, a file the version needs must already be on disk */
+    private static void requireLocalFile(File file) throws PresentableException {
+        if(!file.isFile()) {
+            throw new PresentableException(R.string.mjdl_skip_missing_title, R.string.mjdl_skip_missing_subtitle,
+                    file.getAbsolutePath());
+        }
+    }
+
     private void scheduleDownload(File targetFile, boolean createSubdir, int downloadClass, String url, String sha1,
                                   long size) throws PresentableException {
+        if(mSkipDownloads) {
+            requireLocalFile(targetFile);
+            return;
+        }
         if(createSubdir) checkedCreateParentDirectory(targetFile);
 
         if(!Tools.isValidString(sha1)) sha1 = null;

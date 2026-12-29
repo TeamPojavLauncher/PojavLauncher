@@ -55,7 +55,7 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     private EditText mDefaultName, mDefaultJvmArgument;
     private TextView mDefaultVersion, mDefaultControl;
     private ImageView mInstanceIcon;
-    private CheckBox mSharedDataCheckbox;
+    private CheckBox mSharedDataCheckbox, mModsCheckCheckbox, mDownloaderCheckbox;
     private int mRecommendedIconSize;
     private final ActivityResultLauncher<?> mCropperLauncher = CropperUtils.registerCropper(this, this);
 
@@ -122,6 +122,16 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
             mSharedDataCheckbox.setText(text);
         });
 
+        mModsCheckCheckbox.setOnCheckedChangeListener((v, checked) -> {
+            mInstance.disableModsCheck = !checked;
+            updateModsCheckText(checked);
+        });
+
+        mDownloaderCheckbox.setOnCheckedChangeListener((v, checked) -> {
+            mInstance.disableDownloader = !checked;
+            updateDownloaderText(checked);
+        });
+
         view.findViewById(R.id.vprof_editor_instance_angle_label).setOnClickListener(v -> mUseAngleSwitch.toggle());
 
         Instance selectedInstance = Instances.loadSelectedInstance();
@@ -182,6 +192,10 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mDefaultName.setText(nullToEmpty(instance.name));
         mDefaultControl.setText(mSelectedControlLayout == null ? nullToEmpty(instance.controlLayout) : mSelectedControlLayout);
         mSharedDataCheckbox.setChecked(instance.sharedData);
+        mModsCheckCheckbox.setChecked(!instance.disableModsCheck);
+        updateModsCheckText(!instance.disableModsCheck);
+        mDownloaderCheckbox.setChecked(!instance.disableDownloader);
+        updateDownloaderText(!instance.disableDownloader);
 
         // Show the ANGLE switch only if ANGLE can actually be used (plugin installed).
         // It is independent from the global ANGLE setting and starts out disabled.
@@ -217,6 +231,16 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mVersionSelectButton = view.findViewById(R.id.vprof_editor_version_button);
         mInstanceIcon = view.findViewById(R.id.vprof_editor_instance_icon);
         mSharedDataCheckbox = view.findViewById(R.id.vprof_editor_data_checkbox_container);
+        mModsCheckCheckbox = view.findViewById(R.id.vprof_editor_mods_check_checkbox);
+        mDownloaderCheckbox = view.findViewById(R.id.vprof_editor_downloader_checkbox);
+    }
+
+    private void updateModsCheckText(boolean checked) {
+        mModsCheckCheckbox.setText(checked ? R.string.instance_mods_check_on : R.string.instance_mods_check_off);
+    }
+
+    private void updateDownloaderText(boolean checked) {
+        mDownloaderCheckbox.setText(checked ? R.string.instance_downloader_on : R.string.instance_downloader_off);
     }
 
     private void save(){

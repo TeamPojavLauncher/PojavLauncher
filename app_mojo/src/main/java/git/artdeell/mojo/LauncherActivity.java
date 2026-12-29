@@ -1,9 +1,10 @@
 package git.artdeell.mojo;
 
-import git.artdeell.mojo.utils.ReplayModCheck;
-import git.artdeell.mojo.utils.jre.GameRunner;
+import git.artdeell.mojo.utils.ModChecker;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
+import android.text.TextUtils;
+import java.io.File;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
@@ -126,38 +127,78 @@ public class LauncherActivity extends BaseActivity {
             ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true);
             return false;
         }
-        if(GameRunner.hasVkMod(selectedInstance.getGameDirectory())) showVulkanModDialog(selectedInstance);
-        else checkReplayModAndStart(selectedInstance);
+        if(selectedInstance.disableModsCheck) startGameDownload(selectedInstance);
+        else checkModsAndStart(selectedInstance);
         return false;
     };
 
-    private void showVulkanModDialog(Instance instance) {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.vk_mod_title)
-                .setMessage(R.string.vk_mod_message)
-                .setPositiveButton(R.string.continue_button, (dialog, which) -> {
-                    if(ProgressLayout.ensureNoOngoingTasks(this)) checkReplayModAndStart(instance);
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+    /** Scans the instance's mods off the UI thread, then either starts the game or asks the user first */
+    private void checkModsAndStart(Instance instance) {
+        File gameDir = instance.getGameDirectory();
+        new Thread(() -> {
+            ModChecker.Result result = ModChecker.check(this, gameDir);
+            runOnUiThread(() -> {
+                if(result.isEmpty()) startGameDownload(instance);
+                else showModCheckDialog(instance, result);
+            });
+        }, "ModChecker").start();
     }
 
-    private void checkReplayModAndStart(Instance instance) {
-        if(ReplayModCheck.isFfmpegMissing(this, instance)) showFfmpegMissingDialog(instance);
-        else startGameDownload(instance);
+    private void showModCheckDialog(Instance instance, ModChecker.Result result) {
+        boolean ffmpegOnly = result.ffmpegMissing && !result.hasOtherWarnings;
+        int titleRes = ffmpegOnly ? R.string.replaymod_ffmpeg_title : R.string.mod_check_dialog_title;
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle(titleRes)
+                .setMessage(TextUtils.join("\n\n", result.messages))
+                .setNegativeButton(android.R.string.cancel, null);
+        if(ffmpegOnly) {
+            builder.setPositiveButton(R.string.replaymod_ffmpeg_play_anyway, (dialog, which) -> {
+                        if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
+                    })
+                    .setNeutralButton(R.string.replaymod_ffmpeg_download,
+                            (dialog, which) -> Tools.openURL(this, ModChecker.FFMPEG_DOWNLOAD_URL));
+        } else if(result.ffmpegMissing) {
+            // Combined case: other unsupported mods plus Replay Mod without FFmpeg.
+            // Remove and launch moves all of them, including Replay Mod.
+            builder.setPositiveButton(R.string.replaymod_ffmpeg_play_anyway, (dialog, which) -> {
+                        if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
+                    })
+                    .setNeutralButton(R.string.mod_check_remove_and_launch, (dialog, which) -> {
+                        if(moveUnsupportedMods(instance, result) && ProgressLayout.ensureNoOngoingTasks(this)) {
+                            startGameDownload(instance);
+                        }
+                    });
+        } else {
+            builder.setPositiveButton(R.string.continue_button, (dialog, which) -> {
+                if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
+            });
+            // Notes such as Sodium are not removable, so only offer removal when a jar would be moved
+            if(!result.unsupportedJars.isEmpty()) {
+                builder.setNeutralButton(R.string.mod_check_remove_and_launch, (dialog, which) -> {
+                    if(moveUnsupportedMods(instance, result) && ProgressLayout.ensureNoOngoingTasks(this)) {
+                        startGameDownload(instance);
+                    }
+                });
+            }
+        }
+        builder.show();
     }
 
-    private void showFfmpegMissingDialog(Instance instance) {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.replaymod_ffmpeg_title)
-                .setMessage(R.string.replaymod_ffmpeg_message)
-                .setPositiveButton(R.string.replaymod_ffmpeg_download,
-                        (dialog, which) -> Tools.openURL(this, ReplayModCheck.FFMPEG_DOWNLOAD_URL))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setNeutralButton(R.string.replaymod_ffmpeg_play_anyway, (dialog, which) -> {
-                    if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
-                })
-                .show();
+    /** Moves the unsupported mod jars into mods_removed inside the instance. Returns false if one could not be moved. */
+    private boolean moveUnsupportedMods(Instance instance, ModChecker.Result result) {
+        File removedDir = new File(instance.getGameDirectory(), "mods_removed");
+        if(!removedDir.isDirectory() && !removedDir.mkdirs()) {
+            Toast.makeText(this, getString(R.string.mod_check_remove_failed, removedDir.getName()), Toast.LENGTH_LONG).show();
+            return false;
+        }
+        for(File jar : result.unsupportedJars) {
+            if(!jar.renameTo(new File(removedDir, jar.getName()))) {
+                Toast.makeText(this, getString(R.string.mod_check_remove_failed, jar.getName()), Toast.LENGTH_LONG).show();
+                return false;
+            }
+        }
+        return true;
     }
 
     private void startGameDownload(Instance selectedInstance) {
@@ -167,6 +208,7 @@ public class LauncherActivity extends BaseActivity {
                 this.getAssets(),
                 mcVersion,
                 normalizedVersionId,
+                selectedInstance.disableDownloader,
                 new ContextAwareDoneListener(this, normalizedVersionId)
         );
     }

@@ -30,6 +30,10 @@ public class Instance extends DisplayInstance {
     public boolean sharedData;
     /** Per-instance ANGLE switch, independent from the global ANGLE preferences. null means off */
     public Boolean useAngle;
+    /** Skips the mods check on Play when true. Defaults to false, so the check runs for existing instances */
+    public boolean disableModsCheck;
+    /** Skips every download on launch and uses only files already on disk. Defaults to false */
+    public boolean disableDownloader;
 
     protected Instance() {
     }
