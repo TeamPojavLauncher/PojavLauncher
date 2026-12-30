@@ -69,7 +69,7 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         // Show ANGLE switch only if AnglePlugin is available
         if(hasAngle == null) {
             GLESProvider provider = GLESProvider.getGlesProvider(getContext(), true);
-            hasAngle = provider instanceof GLESProvider.ExternalAngleProvider || provider instanceof GLESProvider.SystemAngleProvider;
+            hasAngle = provider instanceof GLESProvider.ExternalAngleProvider;
         }
 
         SwitchPreferenceCompat angleSwitch = requirePreference("use_angle", SwitchPreferenceCompat.class);
