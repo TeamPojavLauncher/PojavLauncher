@@ -117,6 +117,31 @@ public class GameRunner {
         return renderDistance > 7;
     }
 
+    /**
+     * Persist the per-instance graphics backend choice into options.txt.
+     * MC 26.2+ reads preferredGraphicsBackend (default/opengl/vulkan) from there;
+     * older versions ignore the key. A stored "default" resets the key once
+     * and is then cleared, so later in-game changes are left alone.
+     */
+    private static void applyGraphicsBackend(Instance instance, String versionId) {
+        String backend = instance.getLaunchBackend();
+        if(backend == null) return;
+        if(!Tools.isMcVersionAtLeast(versionId, 26, 2)) return;
+        try {
+            MCOptionUtils.load(instance.getGameDirectory().getAbsolutePath());
+            if(!backend.equals(MCOptionUtils.get("preferredGraphicsBackend"))) {
+                MCOptionUtils.set("preferredGraphicsBackend", backend);
+                MCOptionUtils.save();
+            }
+            if("default".equals(backend)) {
+                instance.backend = null;
+                instance.maybeWrite();
+            }
+        }catch (Exception e) {
+            Log.w("GameRunner", "Failed to apply graphics backend", e);
+        }
+    }
+
     private static boolean isGl4esCompatible(JVersionList.Version version) throws Exception{
         return DateUtils.dateBefore(DateUtils.getOriginalReleaseDate(version), 2025, 1, 7);
     }
@@ -234,6 +259,8 @@ public class GameRunner {
         }
 
         GameOptionsUtils.fixOptions(isLtw);
+
+        applyGraphicsBackend(instance, versionId);
 
         if(isLtw && GpuUtils.getGlInfo().forcedMsaa) {
             if(showDialog(activity, R.string.ltw_4x_msaa_warning_msg)) return;

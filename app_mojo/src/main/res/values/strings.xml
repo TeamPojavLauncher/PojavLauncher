@@ -623,4 +623,8 @@
     <string name="mcl_setting_renderer_plugin_selected">Selected: %s</string>
     <string name="mcl_setting_renderer_plugin_reset">Reset</string>
     <string name="mcl_setting_renderer_plugin_close">Close</string>
+    <string name="pedit_backend">Backend</string>
+    <string name="backend_default">Default</string>
+    <string name="backend_vulkan">Vulkan</string>
+    <string name="backend_opengl">OpenGL</string>
 </resources>

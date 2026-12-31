@@ -23,6 +23,8 @@ public class Instance extends DisplayInstance {
 
     public InstanceInstaller installer;
     public String renderer;
+    /** preferredGraphicsBackend value for options.txt. null means default */
+    public String backend;
     public String jvmArgs;
     public int argsMode;
     public String selectedRuntime;
@@ -104,6 +106,11 @@ public class Instance extends DisplayInstance {
     public String getLaunchRenderer() {
         if(Tools.isValidString(renderer)) return renderer;
         return LauncherPreferences.PREF_RENDERER;
+    }
+
+    public String getLaunchBackend() {
+        if(Tools.isValidString(backend)) return backend;
+        return null;
     }
 
     public String getLaunchArgs() {

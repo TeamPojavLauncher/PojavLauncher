@@ -34,6 +34,7 @@ import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.multirt.MultiRTUtils;
 import git.artdeell.mojo.multirt.RTSpinnerAdapter;
 import git.artdeell.mojo.multirt.Runtime;
+import git.artdeell.mojo.tasks.mojson.MoJsonExtras;
 import git.artdeell.mojo.instances.InstanceIconProvider;
 import git.artdeell.mojo.utils.profiles.VersionSelectorDialog;
 import git.artdeell.mojo.utils.CropperUtils;
@@ -51,7 +52,8 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     private View mUseAngleRow;
     private String mSelectedControlLayout;
     private Button mSaveButton, mDeleteButton, mControlSelectButton, mVersionSelectButton;
-    private Spinner mDefaultRuntime, mDefaultRenderer;
+    private Spinner mDefaultRuntime, mDefaultRenderer, mDefaultBackend;
+    private View mBackendLabel, mBackendArrow;
     private EditText mDefaultName, mDefaultJvmArgument;
     private TextView mDefaultVersion, mDefaultControl;
     private ImageView mInstanceIcon;
@@ -60,6 +62,8 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     private final ActivityResultLauncher<?> mCropperLauncher = CropperUtils.registerCropper(this, this);
 
     private List<String> mRenderNames;
+    /** Raw preferredGraphicsBackend values written to options.txt, same order as the spinner */
+    private final List<String> mBackendValues = Arrays.asList("default", "vulkan", "opengl");
 
     public InstanceEditorFragment(){
         super(R.layout.fragment_instance_editor);
@@ -86,6 +90,13 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         renderList.addAll(Arrays.asList(list.rendererDisplayNames));
         renderList.add(view.getContext().getString(R.string.global_default));
         mDefaultRenderer.setAdapter(new ArrayAdapter<>(view.getContext(), R.layout.item_simple_list_1, renderList));
+
+        // Backend spinner, raw values go to options.txt preferredGraphicsBackend
+        List<String> backendNames = Arrays.asList(
+                view.getContext().getString(R.string.backend_default),
+                view.getContext().getString(R.string.backend_vulkan),
+                view.getContext().getString(R.string.backend_opengl));
+        mDefaultBackend.setAdapter(new ArrayAdapter<>(view.getContext(), R.layout.item_simple_list_1, backendNames));
 
         // Set up behaviors
         mSaveButton.setOnClickListener(v -> {
@@ -156,12 +167,24 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     }
 
     private View.OnClickListener getVersionSelectListener() {
-        return v -> VersionSelectorDialog.open(v.getContext(), false, (id, snapshot)-> mDefaultVersion.setText(id));
+        return v -> VersionSelectorDialog.open(v.getContext(), false, (id, snapshot)-> {
+            mDefaultVersion.setText(id);
+            updateBackendVisibility();
+        });
     }
 
     private static String nullToEmpty(String in) {
         if(in == null) return "";
         return in;
+    }
+
+    /** Shows the backend spinner only for versions that can use it */
+    private void updateBackendVisibility() {
+        String versionId = MoJsonExtras.normalizeVersionId(mDefaultVersion.getText().toString());
+        int visibility = Tools.isMcVersionAtLeast(versionId, 26, 2) ? View.VISIBLE : View.GONE;
+        mDefaultBackend.setVisibility(visibility);
+        mBackendLabel.setVisibility(visibility);
+        mBackendArrow.setVisibility(visibility);
     }
 
     private void loadValues(@NonNull Instance instance, @NonNull Context context){
@@ -188,6 +211,13 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mDefaultRenderer.setSelection(rendererIndex);
 
         mDefaultVersion.setText(instance.versionId);
+        updateBackendVisibility();
+        // Backend spinner
+        if(mDefaultBackend.getVisibility() == View.VISIBLE) {
+            int backendIndex = mBackendValues.indexOf(instance.backend);
+            if(backendIndex == -1) backendIndex = 0;
+            mDefaultBackend.setSelection(backendIndex);
+        }
         mDefaultJvmArgument.setText(nullToEmpty(instance.jvmArgs));
         mDefaultName.setText(nullToEmpty(instance.name));
         mDefaultControl.setText(mSelectedControlLayout == null ? nullToEmpty(instance.controlLayout) : mSelectedControlLayout);
@@ -219,6 +249,9 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         mDefaultRuntime = view.findViewById(R.id.vprof_editor_spinner_runtime);
         mDefaultRenderer = view.findViewById(R.id.vprof_editor_instance_renderer);
         mDefaultVersion = view.findViewById(R.id.vprof_editor_version_spinner);
+        mDefaultBackend = view.findViewById(R.id.vprof_editor_backend_spinner);
+        mBackendLabel = view.findViewById(R.id.vprof_editor_backend_label);
+        mBackendArrow = view.findViewById(R.id.vprof_editor_backend_arrow);
         mUseAngleRow = view.findViewById(R.id.vprof_editor_instance_angle_row);
         mUseAngleSwitch = view.findViewById(R.id.vprof_editor_instance_angle);
 
@@ -259,6 +292,15 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
 
         if(mDefaultRenderer.getSelectedItemPosition() == mRenderNames.size()) mInstance.renderer = null;
         else mInstance.renderer = mRenderNames.get(mDefaultRenderer.getSelectedItemPosition());
+
+        if(mDefaultBackend.getVisibility() == View.VISIBLE) {
+            int backendIndex = mDefaultBackend.getSelectedItemPosition();
+            String rawBackend = (backendIndex >= 0 && backendIndex < mBackendValues.size())
+                    ? mBackendValues.get(backendIndex) : "default";
+            // "default" is kept after an override so the next launch resets options.txt
+            boolean neverSet = "default".equals(rawBackend) && mInstance.backend == null;
+            mInstance.backend = neverSet ? null : rawBackend;
+        }
 
         try {
             if(!newName.isEmpty() && !newName.equals(mInstance.name))
