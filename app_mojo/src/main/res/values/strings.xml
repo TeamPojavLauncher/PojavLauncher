@@ -256,8 +256,10 @@
     <string name="instance_downloader">Downloader (click to switch)</string>
     <string name="instance_downloader_on">Download game files when launching</string>
     <string name="instance_downloader_off">Skip downloads and use files already on disk</string>
-    <string name="instance_saved">Saved</string>
-    <string name="mod_check_sodium_or_embeddium">Detected installed Sodium or Embeddium mod (%s). The launcher will disable this mod\'s warnings or prevent it from intentionally crashing on Android devices. However, please note that the mod\'s community has explicitly stated that they will no longer accept any issues related to Android devices. Therefore, if you encounter any problems while using this mod, do not report them to the mod\'s community!</string>
+    <string name="fragment_instance_saved">Saved</string>
+    <string name="fragment_instance_deleted">Instance was deleted successfully</string>
+    <string name="mod_check_sodium_or_embeddium">Detected installed Sodium or Embeddium mod (%s). The launcher will disable this mod\'s warnings or prevent it from intentionally crashing on Android devices. However, please note that the mod\'s community has explicitly stated that they will no longer accept any issues related to Android devices. Therefore, if you encounter any problems while using this mod, do not report them to the mod\'s community!<br/><br/><b>No, this warning does not mean that the Sodium/Embeddium mod is unsupported by this launcher.</b></string>
+    <string name="mod_check_dont_show_again">Don\'t show again</string>
     <string name="mod_check_physics">The currently used physics mod (%s) is unpatched (replacing libPhysXJniBindings_64.so from x86_64 architecture to arm64), will crash on launch.</string>
     <string name="enable_mod_check_enable">Enable Mods Check</string>
     <string name="vprof_enable_disable_downloader">Disable Download Check, Launch Directly</string>

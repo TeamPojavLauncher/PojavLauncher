@@ -236,11 +236,11 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     }
 
     private void updateModsCheckText(boolean checked) {
-        mModsCheckCheckbox.setText(checked ? R.string.instance_mods_check_on : R.string.instance_mods_check_off);
+        mModsCheckCheckbox.setText(R.string.enable_mod_check_enable);
     }
 
     private void updateDownloaderText(boolean checked) {
-        mDownloaderCheckbox.setText(checked ? R.string.instance_downloader_on : R.string.instance_downloader_off);
+        mDownloaderCheckbox.setText(R.string.vprof_enable_disable_downloader);
     }
 
     private void save(){
@@ -265,6 +265,7 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
                 Instances.renameInstanceDirectory(mInstance, newName);
             mInstance.name = newName;
             mInstance.write();
+            Toast.makeText(requireContext(), R.string.fragment_instance_saved, Toast.LENGTH_SHORT).show();
         }catch (Exception e) {
             Tools.showErrorRemote(e);
         }

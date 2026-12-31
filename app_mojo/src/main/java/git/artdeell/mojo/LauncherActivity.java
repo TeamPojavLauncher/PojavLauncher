@@ -22,6 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.text.HtmlCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
@@ -150,7 +151,7 @@ public class LauncherActivity extends BaseActivity {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle(titleRes)
-                .setMessage(TextUtils.join("\n\n", result.messages))
+                .setMessage(HtmlCompat.fromHtml(TextUtils.join("<br><br>", result.messages), HtmlCompat.FROM_HTML_MODE_LEGACY))
                 .setNegativeButton(android.R.string.cancel, null);
         if(ffmpegOnly) {
             builder.setPositiveButton(R.string.replaymod_ffmpeg_play_anyway, (dialog, which) -> {
@@ -179,6 +180,13 @@ public class LauncherActivity extends BaseActivity {
                     if(moveUnsupportedMods(instance, result) && ProgressLayout.ensureNoOngoingTasks(this)) {
                         startGameDownload(instance);
                     }
+                });
+            } else if(result.dismissibleNotice != null && result.messages.size() == 1) {
+                // A single notice with nothing to remove, so the neutral slot is free
+                String noticeKey = result.dismissibleNotice;
+                builder.setNeutralButton(R.string.mod_check_dont_show_again, (dialog, which) -> {
+                    ModChecker.hideNotice(this, noticeKey);
+                    if(ProgressLayout.ensureNoOngoingTasks(this)) startGameDownload(instance);
                 });
             }
         }

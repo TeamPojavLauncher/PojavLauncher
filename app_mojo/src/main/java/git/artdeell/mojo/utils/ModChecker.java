@@ -1,6 +1,7 @@
 package git.artdeell.mojo.utils;
 
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Build;
 
 import androidx.annotation.NonNull;
@@ -36,13 +37,39 @@ public final class ModChecker {
     private static final Pattern TOML_MOD_ID = Pattern.compile("modId\\s*=\\s*\"([^\"]+)\"");
     private static final String PHYSX_LIBRARY = "de/fabmax/physxjni/linux/libPhysXJniBindings_64.so";
 
+    private static final String PREFS_NAME = "mod_check";
+    private static final String KEY_HIDE_SODIUM_NOTICE = "hide_sodium_notice";
+    private static final String KEY_HIDE_VULKAN_NOTICE = "hide_vulkan_notice";
+    /** Vulkan API 1.2 encoded the way PackageManager.hasSystemFeature expects it */
+    private static final int VULKAN_1_2 = 0x402000;
+
     private ModChecker() {}
+
+    /** True when the user chose "Don't show again" for the given notice key */
+    public static boolean isNoticeHidden(@NonNull Context context, @NonNull String key) {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean(key, false);
+    }
+
+    public static void hideNotice(@NonNull Context context, @NonNull String key) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putBoolean(key, true).apply();
+    }
+
+    /** Key of the notice that the dialog can hide with "Don't show again", for the Sodium/Embeddium warning */
+    public static final String NOTICE_SODIUM = KEY_HIDE_SODIUM_NOTICE;
+    /** Key of the VulkanMod notice shown on devices with Vulkan 1.2 or newer */
+    public static final String NOTICE_VULKAN = KEY_HIDE_VULKAN_NOTICE;
+
+    private static boolean supportsVulkan12(@NonNull Context context) {
+        return context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, VULKAN_1_2);
+    }
 
     public static final class Result {
         /** Localized, human readable warnings, one per detected mod */
         public final List<String> messages = new ArrayList<>();
         /** True when VulkanMod is installed */
         public boolean vulkanModFound;
+        /** Set to a NOTICE_* key when the message added for that notice can be hidden with "Don't show again" */
+        public String dismissibleNotice;
         /** True when Replay Mod is installed but the FFmpeg plugin is not */
         public boolean ffmpegMissing;
         /** True when a warning other than the FFmpeg one was found */
@@ -73,8 +100,16 @@ public final class ModChecker {
 
             if (isOneOf(modId, "vulkanmod") || fileName.contains("vulkan")) {
                 result.vulkanModFound = true;
-                result.messages.add(context.getString(R.string.vk_mod_message));
-                result.unsupportedJars.add(jar);
+                if (supportsVulkan12(context)) {
+                    // VulkanMod runs on Vulkan 1.2+, so this is only a notice and the jar is kept
+                    if (!isNoticeHidden(context, NOTICE_VULKAN)) {
+                        result.messages.add(context.getString(R.string.vk_mod_message));
+                        result.dismissibleNotice = NOTICE_VULKAN;
+                    }
+                } else {
+                    result.messages.add(context.getString(R.string.vk_mod_message));
+                    result.unsupportedJars.add(jar);
+                }
             } else if (isOneOf(modId, "replaymod", "reforgedplay") || containsAny(fileName,
                     "replaymod", "replay-mod", "replay_mod", "reforgedplay")) {
                 replayJars.add(jar);
@@ -91,7 +126,10 @@ public final class ModChecker {
                 result.messages.add(context.getString(R.string.mod_check_borderlesswindow, displayName));
                 result.unsupportedJars.add(jar);
             } else if (isOneOf(modId, "sodium", "embeddium")) {
-                result.messages.add(context.getString(R.string.mod_check_sodium_or_embeddium, displayName));
+                if (!isNoticeHidden(context, NOTICE_SODIUM)) {
+                    result.messages.add(context.getString(R.string.mod_check_sodium_or_embeddium, displayName));
+                    result.dismissibleNotice = NOTICE_SODIUM;
+                }
             } else if (isOneOf(modId, "physicsmod")) {
                 String arch = readElfArch(jar, PHYSX_LIBRARY);
                 if (arch.isEmpty() || (!isX86Device() && arch.contains("x86"))) {
@@ -101,7 +139,8 @@ public final class ModChecker {
             }
         }
 
-        result.hasOtherWarnings = !result.unsupportedJars.isEmpty();
+        // Every message at this point is a warning other than the FFmpeg one
+        result.hasOtherWarnings = !result.messages.isEmpty();
         if (!replayJars.isEmpty()) {
             result.ffmpegMissing = LibraryPlugin.discoverPlugin(context, LibraryPlugin.ID_FFMPEG_PLUGIN) == null;
             if (result.ffmpegMissing) {

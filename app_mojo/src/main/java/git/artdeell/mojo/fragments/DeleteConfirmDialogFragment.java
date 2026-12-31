@@ -2,6 +2,9 @@ package git.artdeell.mojo.fragments;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.widget.Toast;
+
+import android.content.Context;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,10 +31,12 @@ public class DeleteConfirmDialogFragment extends DialogFragment {
                 .setMessage(R.string.instance_delete_confirmation)
                 .setPositiveButton(R.string.global_delete, (dialog, which) -> {
                     if (mInstance == null) return;
+                    Context context = requireContext();
                     InstanceIconProvider.dropIcon(mInstance);
                     Tools.removeCurrentFragment(requireActivity());
                     try {
                         Instances.removeInstance(mInstance);
+                        Toast.makeText(context, R.string.fragment_instance_deleted, Toast.LENGTH_SHORT).show();
                     } catch (IOException e) {
                         Tools.showErrorRemote(e);
                     }
